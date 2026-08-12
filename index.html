@@ -1,0 +1,2661 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jembatan Interaksi — Sistem Komputer & IMK | Informatika X SMA Bumi Shalawat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root{
+  --navy-deep:#0A1929;
+  --navy:#0F2847;
+  --navy-mid:#15375E;
+  --navy-light:#1E4A7A;
+  --teal:#14B8A6;
+  --teal-bright:#00D9C5;
+  --teal-glow:rgba(20,184,166,.35);
+  --gold:#C9A961;
+  --gold-soft:#D4B886;
+  --gold-bright:#E5C97A;
+  --gold-glow:rgba(201,169,97,.3);
+  --cream:#F8F5EE;
+  --cream-dark:#E8E0D0;
+  --text:#E8F0F5;
+  --text-muted:#8FA5B8;
+  --text-dim:#5A7A95;
+  --danger:#E57373;
+  --success:#4ADE80;
+  --warn:#FBBF24;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;width:100%;overflow:hidden}
+body{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  background:var(--navy-deep);
+  color:var(--text);
+  font-size:15px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+/* Islamic geometric pattern overlay */
+.pattern-bg{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(20,184,166,.08) 0%, transparent 40%),
+    radial-gradient(circle at 80% 70%, rgba(201,169,97,.06) 0%, transparent 40%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%2314B8A6' stroke-width='.4' opacity='.15'%3E%3Cpath d='M40 0L80 40L40 80L0 40Z'/%3E%3Cpath d='M40 10L70 40L40 70L10 40Z'/%3E%3Cpath d='M40 20L60 40L40 60L20 40Z'/%3E%3Ccircle cx='40' cy='40' r='6'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 100% 100%, 100% 100%, 80px 80px;
+}
+.particles{position:fixed;inset:0;z-index:1;pointer-events:none}
+.particle{
+  position:absolute;width:3px;height:3px;border-radius:50%;
+  background:var(--teal-bright);opacity:.3;
+  animation:float linear infinite;
+}
+@keyframes float{
+  0%{transform:translateY(100vh) translateX(0);opacity:0}
+  10%{opacity:.5}
+  90%{opacity:.5}
+  100%{transform:translateY(-10vh) translateX(50px);opacity:0}
+}
+
+/* Progress bar */
+.progress{
+  position:fixed;top:0;left:0;height:3px;width:0%;
+  background:linear-gradient(90deg,var(--teal),var(--gold));
+  z-index:1000;transition:width .5s ease;
+  box-shadow:0 0 12px var(--teal-glow);
+}
+
+/* Navigation dots */
+.nav-dots{
+  position:fixed;right:24px;top:50%;transform:translateY(-50%);
+  z-index:100;display:flex;flex-direction:column;gap:10px;
+}
+.nav-dot{
+  width:10px;height:10px;border-radius:50%;
+  background:rgba(255,255,255,.2);cursor:pointer;
+  transition:all .3s;border:1px solid rgba(255,255,255,.1);
+  position:relative;
+}
+.nav-dot:hover{background:var(--teal);transform:scale(1.3)}
+.nav-dot.active{
+  background:var(--gold);
+  box-shadow:0 0 12px var(--gold-glow);
+  transform:scale(1.4);
+}
+.nav-dot::after{
+  content:attr(data-label);
+  position:absolute;right:18px;top:50%;transform:translateY(-50%);
+  background:var(--navy);color:var(--text);
+  padding:4px 10px;border-radius:4px;font-size:11px;
+  white-space:nowrap;opacity:0;pointer-events:none;
+  transition:opacity .2s;border:1px solid var(--navy-light);
+}
+.nav-dot:hover::after{opacity:1}
+
+/* Nav arrows */
+.nav-arrow{
+  position:fixed;bottom:28px;z-index:100;
+  width:48px;height:48px;border-radius:50%;
+  background:rgba(15,40,71,.8);backdrop-filter:blur(10px);
+  border:1px solid var(--navy-light);color:var(--text);
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:all .3s;font-size:16px;
+}
+.nav-arrow:hover{
+  background:var(--teal);border-color:var(--teal);
+  transform:scale(1.1);box-shadow:0 0 20px var(--teal-glow);
+}
+.nav-prev{left:28px}
+.nav-next{right:28px}
+.nav-arrow:disabled{opacity:.3;cursor:not-allowed}
+
+/* Fullscreen toggle */
+.fs-toggle{
+  position:fixed;top:24px;right:28px;z-index:100;
+  width:42px;height:42px;border-radius:50%;
+  background:rgba(15,40,71,.8);backdrop-filter:blur(10px);
+  border:1px solid var(--navy-light);color:var(--text);
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:all .3s;font-size:15px;
+}
+.fs-toggle:hover{
+  background:var(--teal);border-color:var(--teal);
+  transform:scale(1.1);box-shadow:0 0 20px var(--teal-glow);
+}
+@media(max-width:1100px){.fs-toggle{top:auto;bottom:28px;right:16px;width:38px;height:38px}}
+
+/* Slide counter */
+.slide-counter{
+  position:fixed;bottom:28px;left:50%;transform:translateX(-50%);
+  z-index:100;background:rgba(15,40,71,.8);backdrop-filter:blur(10px);
+  padding:8px 18px;border-radius:24px;border:1px solid var(--navy-light);
+  font-family:'JetBrains Mono',monospace;font-size:12px;
+  color:var(--text-muted);letter-spacing:1px;
+}
+.slide-counter .current{color:var(--gold);font-weight:600}
+
+/* Slides */
+.presentation{position:relative;width:100%;height:100vh;z-index:2}
+.slide{
+  position:absolute;inset:0;
+  opacity:0;visibility:hidden;
+  transition:opacity .6s ease, transform .6s ease;
+  transform:translateY(20px);
+  overflow-y:auto;overflow-x:hidden;
+  padding:60px 80px 80px;
+}
+.slide.active{opacity:1;visibility:visible;transform:translateY(0)}
+.slide::-webkit-scrollbar{width:6px}
+.slide::-webkit-scrollbar-track{background:transparent}
+.slide::-webkit-scrollbar-thumb{background:var(--navy-light);border-radius:3px}
+.slide::-webkit-scrollbar-thumb:hover{background:var(--teal)}
+
+/* Typography */
+.arabic{
+  font-family:'Amiri',serif;
+  direction:rtl;
+  line-height:1.8;
+}
+.display{
+  font-family:'Cormorant Garamond',serif;
+  font-weight:600;
+  letter-spacing:-.5px;
+}
+.mono{font-family:'JetBrains Mono',monospace}
+
+/* Slide 1 - Cover */
+.cover{
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  min-height:100vh;text-align:center;position:relative;
+}
+.cover-bismillah{
+  font-size:42px;color:var(--gold);
+  margin-bottom:30px;
+  text-shadow:0 0 30px var(--gold-glow);
+  animation:fadeInDown 1s ease;
+}
+.cover-ornament{
+  width:120px;height:2px;margin:0 auto 30px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  position:relative;
+}
+.cover-ornament::before,.cover-ornament::after{
+  content:'◆';position:absolute;top:50%;transform:translateY(-50%);
+  color:var(--gold);font-size:10px;
+}
+.cover-ornament::before{left:-20px}
+.cover-ornament::after{right:-20px}
+.cover-tag{
+  display:inline-block;padding:6px 18px;
+  border:1px solid var(--teal);border-radius:20px;
+  color:var(--teal-bright);font-size:12px;letter-spacing:3px;
+  text-transform:uppercase;margin-bottom:24px;
+  animation:fadeIn 1.2s ease;
+}
+.cover-title{
+  font-size:78px;font-weight:600;
+  background:linear-gradient(135deg,var(--cream) 0%,var(--gold-soft) 50%,var(--teal-bright) 100%);
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;
+  line-height:1.1;margin-bottom:20px;
+  animation:fadeInUp 1s ease .2s both;
+}
+.cover-subtitle{
+  font-size:20px;color:var(--text-muted);
+  max-width:700px;margin:0 auto 40px;
+  font-weight:300;letter-spacing:.5px;
+  animation:fadeInUp 1s ease .4s both;
+}
+.cover-meta{
+  display:flex;gap:40px;justify-content:center;
+  flex-wrap:wrap;
+  animation:fadeInUp 1s ease .6s both;
+}
+.meta-item{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 20px;
+  background:rgba(15,40,71,.5);
+  border:1px solid var(--navy-light);
+  border-radius:30px;backdrop-filter:blur(10px);
+}
+.meta-item i{color:var(--teal)}
+.meta-item span{font-size:13px;color:var(--text-muted)}
+.meta-item strong{color:var(--text);font-weight:600}
+
+.cover-decoration{
+  position:absolute;font-size:200px;opacity:.03;
+  color:var(--gold);pointer-events:none;
+}
+.cover-decoration.tl{top:5%;left:3%}
+.cover-decoration.br{bottom:5%;right:3%;transform:rotate(180deg)}
+
+@keyframes fadeInDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+/* Section header */
+.section-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:6px 16px;border-radius:20px;
+  background:rgba(20,184,166,.1);border:1px solid var(--teal);
+  color:var(--teal-bright);font-size:11px;letter-spacing:2px;
+  text-transform:uppercase;margin-bottom:18px;font-weight:600;
+}
+.section-tag .dot{width:6px;height:6px;border-radius:50%;background:var(--teal-bright);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.section-title{
+  font-size:48px;font-weight:600;line-height:1.1;
+  color:var(--cream);margin-bottom:14px;
+}
+.section-title .accent{color:var(--gold)}
+.section-desc{
+  font-size:16px;color:var(--text-muted);
+  max-width:780px;margin-bottom:36px;
+}
+
+/* Slide 2 - Islamic Value */
+.verse-container{
+  display:grid;grid-template-columns:1fr 1fr;gap:40px;
+  margin-top:30px;
+}
+.verse-card{
+  background:linear-gradient(135deg,rgba(15,40,71,.7) 0%,rgba(20,55,94,.5) 100%);
+  border:1px solid var(--navy-light);
+  border-radius:20px;padding:40px;
+  position:relative;overflow:hidden;
+  backdrop-filter:blur(10px);
+}
+.verse-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--gold),var(--teal),var(--gold));
+}
+.verse-card.arabic-card{
+  background:linear-gradient(135deg,rgba(15,40,71,.8) 0%,rgba(30,74,122,.4) 100%);
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  text-align:center;
+}
+.verse-arabic{
+  font-size:36px;color:var(--gold-soft);
+  line-height:2;margin-bottom:20px;
+  text-shadow:0 0 20px var(--gold-glow);
+}
+.verse-ref{
+  font-family:'Amiri',serif;
+  color:var(--teal-bright);font-size:18px;
+  padding:6px 16px;border:1px solid var(--teal);
+  border-radius:20px;display:inline-block;
+}
+.verse-card.meaning-card h3{
+  font-size:22px;color:var(--gold);margin-bottom:16px;
+  display:flex;align-items:center;gap:10px;
+}
+.verse-card.meaning-card h3 i{color:var(--teal)}
+.verse-translation{
+  font-size:15px;color:var(--text);line-height:1.8;
+  font-style:italic;margin-bottom:20px;
+  padding-left:16px;border-left:3px solid var(--gold);
+}
+.meaning-text{
+  font-size:14px;color:var(--text-muted);line-height:1.8;
+}
+.meaning-text strong{color:var(--teal-bright)}
+
+/* Slide 3 - Mind Map */
+.mindmap-container{
+  margin-top:20px;
+  background:rgba(15,40,71,.3);
+  border:1px solid var(--navy-light);
+  border-radius:24px;padding:40px;
+  position:relative;
+}
+.mindmap{
+  display:flex;justify-content:space-between;align-items:center;
+  position:relative;flex-wrap:wrap;gap:20px;
+}
+.mm-node{
+  flex:1;min-width:130px;
+  background:linear-gradient(135deg,var(--navy) 0%,var(--navy-mid) 100%);
+  border:1px solid var(--navy-light);
+  border-radius:14px;padding:18px 12px;
+  text-align:center;cursor:pointer;
+  transition:all .3s;position:relative;z-index:2;
+}
+.mm-node:hover{
+  transform:translateY(-6px);
+  border-color:var(--teal);
+  box-shadow:0 10px 30px var(--teal-glow);
+}
+.mm-node i{
+  font-size:24px;margin-bottom:8px;display:block;
+}
+.mm-node .mm-title{
+  font-size:13px;font-weight:600;color:var(--cream);
+}
+.mm-node .mm-sub{
+  font-size:10px;color:var(--text-muted);margin-top:4px;
+}
+.mm-node.n1 i{color:var(--gold)}
+.mm-node.n2 i{color:var(--teal)}
+.mm-node.n3 i{color:#A78BFA}
+.mm-node.n4 i{color:var(--warn)}
+.mm-node.n5 i{color:#F472B6}
+.mm-node.n6 i{color:var(--success)}
+.mm-arrow{
+  color:var(--text-dim);font-size:14px;
+  flex:0 0 auto;
+}
+.mm-detail{
+  margin-top:24px;padding:20px;
+  background:rgba(20,184,166,.05);
+  border-radius:12px;border:1px dashed var(--teal);
+  min-height:80px;
+  font-size:14px;color:var(--text-muted);
+  display:flex;align-items:center;gap:16px;
+}
+.mm-detail i{font-size:24px;color:var(--gold)}
+
+/* Slide 4 - Daily App & Quote */
+.daily-grid{
+  display:grid;grid-template-columns:1.5fr 1fr;gap:30px;margin-top:20px;
+}
+.stat-card{
+  background:linear-gradient(135deg,rgba(15,40,71,.6),rgba(20,55,94,.4));
+  border:1px solid var(--navy-light);border-radius:18px;
+  padding:24px;display:flex;gap:20px;align-items:center;
+  transition:all .3s;
+}
+.stat-card:hover{border-color:var(--teal);transform:translateX(4px)}
+.stat-icon{
+  width:54px;height:54px;border-radius:14px;
+  background:linear-gradient(135deg,var(--teal),var(--navy-light));
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;color:var(--cream);flex-shrink:0;
+}
+.stat-info h4{font-size:14px;color:var(--text-muted);font-weight:500}
+.stat-num{
+  font-size:28px;font-weight:700;color:var(--gold);
+  font-family:'Cormorant Garamond',serif;
+  line-height:1;margin:4px 0;
+}
+.stat-info p{font-size:12px;color:var(--text-muted)}
+.quote-card{
+  background:linear-gradient(135deg,rgba(201,169,97,.12),rgba(20,184,166,.08));
+  border:1px solid var(--gold);border-radius:20px;
+  padding:30px;position:relative;
+  display:flex;flex-direction:column;justify-content:center;
+}
+.quote-card::before{
+  content:'"';position:absolute;top:-20px;left:20px;
+  font-size:80px;color:var(--gold);opacity:.3;
+  font-family:'Cormorant Garamond',serif;
+}
+.quote-text{
+  font-size:18px;font-style:italic;color:var(--cream);
+  line-height:1.6;margin-bottom:14px;
+  font-family:'Cormorant Garamond',serif;font-weight:500;
+}
+.quote-author{
+  font-size:12px;color:var(--gold);
+  letter-spacing:1px;text-transform:uppercase;
+}
+
+/* Slide 5 - Game Zone */
+.game-container{
+  margin-top:20px;
+  background:linear-gradient(135deg,rgba(15,40,71,.6),rgba(20,55,94,.3));
+  border:1px solid var(--navy-light);border-radius:24px;
+  padding:36px;
+}
+.game-instruction{
+  text-align:center;margin-bottom:24px;
+}
+.game-instruction h3{
+  font-size:28px;color:var(--gold);margin-bottom:8px;
+  font-family:'Cormorant Garamond',serif;font-weight:600;
+}
+.game-instruction p{font-size:14px;color:var(--text-muted)}
+.game-stage{
+  display:grid;grid-template-columns:1fr auto 1fr;gap:20px;
+  align-items:stretch;margin-bottom:20px;
+}
+.game-panel{
+  background:rgba(10,25,41,.6);border:1px solid var(--navy-light);
+  border-radius:16px;padding:24px;min-height:240px;
+  display:flex;flex-direction:column;
+}
+.game-panel.user{border-color:var(--teal)}
+.game-panel.cpu{border-color:var(--gold)}
+.panel-header{
+  display:flex;align-items:center;gap:10px;
+  padding-bottom:12px;border-bottom:1px solid var(--navy-light);
+  margin-bottom:14px;
+}
+.panel-header i{font-size:20px}
+.panel-header h4{font-size:16px;font-weight:600}
+.game-panel.user .panel-header i,.game-panel.user .panel-header h4{color:var(--teal-bright)}
+.game-panel.cpu .panel-header i,.game-panel.cpu .panel-header h4{color:var(--gold)}
+.panel-body{flex:1;display:flex;flex-direction:column;justify-content:center}
+.command-btns{display:flex;flex-direction:column;gap:10px}
+.cmd-btn{
+  padding:12px 16px;text-align:left;
+  background:rgba(20,184,166,.08);border:1px solid var(--teal);
+  border-radius:10px;color:var(--text);cursor:pointer;
+  transition:all .25s;font-size:13px;
+  display:flex;align-items:center;gap:10px;
+}
+.cmd-btn:hover{background:var(--teal);color:var(--navy-deep);transform:translateX(4px)}
+.cmd-btn i{color:var(--teal-bright)}
+.cmd-btn:hover i{color:var(--navy-deep)}
+.cpu-response{
+  background:rgba(201,169,97,.05);border:1px dashed var(--gold);
+  border-radius:10px;padding:14px;
+  min-height:80px;font-size:13px;color:var(--gold-soft);
+  font-family:'JetBrains Mono',monospace;
+  display:flex;align-items:center;
+}
+.game-connector{
+  display:flex;align-items:center;justify-content:center;
+  color:var(--text-dim);font-size:24px;
+}
+.game-lesson{
+  background:rgba(20,184,166,.08);border-left:3px solid var(--teal);
+  padding:14px 18px;border-radius:8px;
+  font-size:13px;color:var(--text);
+}
+.game-lesson strong{color:var(--teal-bright)}
+
+/* Slide 6 - OS Essence */
+.os-essence{
+  display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:20px;
+}
+.essence-left h3{
+  font-size:24px;color:var(--gold);margin-bottom:16px;
+  font-family:'Cormorant Garamond',serif;font-weight:600;
+}
+.essence-text{
+  font-size:14px;color:var(--text-muted);line-height:1.8;
+  margin-bottom:20px;
+}
+.essence-text strong{color:var(--teal-bright)}
+.essence-roles{display:flex;flex-direction:column;gap:14px}
+.role-item{
+  background:rgba(15,40,71,.5);border:1px solid var(--navy-light);
+  border-radius:12px;padding:16px;
+  display:flex;gap:14px;align-items:flex-start;
+  transition:all .3s;
+}
+.role-item:hover{border-color:var(--teal);background:rgba(20,184,166,.05)}
+.role-icon{
+  width:40px;height:40px;border-radius:10px;
+  background:linear-gradient(135deg,var(--gold),var(--navy-light));
+  display:flex;align-items:center;justify-content:center;
+  color:var(--cream);font-size:16px;flex-shrink:0;
+}
+.role-info h4{font-size:14px;color:var(--cream);margin-bottom:4px}
+.role-info p{font-size:12px;color:var(--text-muted);line-height:1.5}
+
+.os-visual{
+  background:linear-gradient(135deg,rgba(15,40,71,.6),rgba(20,55,94,.3));
+  border:1px solid var(--navy-light);border-radius:20px;
+  padding:30px;display:flex;flex-direction:column;
+  justify-content:center;align-items:center;
+  position:relative;overflow:hidden;
+}
+.os-visual::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at center, var(--teal-glow) 0%, transparent 60%);
+  opacity:.4;
+}
+.os-circle{
+  width:200px;height:200px;border-radius:50%;
+  background:linear-gradient(135deg,var(--navy-mid),var(--navy-deep));
+  border:2px solid var(--gold);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  position:relative;z-index:2;
+  box-shadow:0 0 60px var(--gold-glow);
+  animation:rotate 30s linear infinite;
+}
+.os-circle i{font-size:50px;color:var(--gold);margin-bottom:8px}
+.os-circle span{font-size:14px;color:var(--cream);font-weight:600}
+.os-orbit{
+  position:absolute;border:1px dashed var(--teal);border-radius:50%;
+  opacity:.4;
+}
+.orbit-1{width:280px;height:280px;animation:rotate 20s linear infinite reverse}
+.orbit-2{width:360px;height:360px;animation:rotate 30s linear infinite}
+.orbit-icon{
+  position:absolute;top:-12px;left:50%;transform:translateX(-50%);
+  width:32px;height:32px;border-radius:50%;
+  background:var(--navy);border:1px solid var(--teal);
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;color:var(--teal-bright);
+}
+@keyframes rotate{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+
+/* Slide 7 - Layer Structure */
+.layer-stack{
+  display:flex;flex-direction:column;gap:8px;margin-top:20px;
+}
+.layer{
+  background:linear-gradient(90deg,rgba(15,40,71,.7),rgba(20,55,94,.4));
+  border:1px solid var(--navy-light);border-radius:12px;
+  padding:18px 24px;
+  display:grid;grid-template-columns:60px 1fr 2fr auto;gap:20px;
+  align-items:center;cursor:pointer;
+  transition:all .3s;position:relative;
+}
+.layer:hover{
+  border-color:var(--teal);transform:translateX(8px);
+  background:linear-gradient(90deg,rgba(20,184,166,.1),rgba(20,55,94,.4));
+}
+.layer-num{
+  width:40px;height:40px;border-radius:10px;
+  background:var(--navy-deep);border:1px solid var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--gold);font-weight:700;font-size:16px;
+  font-family:'JetBrains Mono',monospace;
+}
+.layer-name{
+  font-size:16px;font-weight:600;color:var(--cream);
+}
+.layer-name .sub{font-size:11px;color:var(--text-muted);font-weight:400;display:block;margin-top:2px}
+.layer-desc{font-size:13px;color:var(--text-muted);line-height:1.5}
+.layer-icon{
+  width:36px;height:36px;border-radius:8px;
+  background:rgba(20,184,166,.1);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--teal-bright);font-size:15px;
+}
+.layer.l1{border-left:3px solid var(--gold)}
+.layer.l2{border-left:3px solid var(--teal)}
+.layer.l3{border-left:3px solid #A78BFA}
+.layer.l4{border-left:3px solid var(--success)}
+.layer.l5{border-left:3px solid #F472B6}
+
+/* Slide 8 - 4 Management Functions (tabs) */
+.mgmt-tabs{
+  display:flex;gap:8px;margin-top:20px;margin-bottom:24px;
+  border-bottom:1px solid var(--navy-light);
+}
+.mgmt-tab{
+  padding:14px 22px;background:transparent;border:none;
+  color:var(--text-muted);cursor:pointer;
+  font-size:14px;font-weight:500;font-family:inherit;
+  border-bottom:2px solid transparent;
+  transition:all .3s;display:flex;align-items:center;gap:8px;
+  border-radius:8px 8px 0 0;
+}
+.mgmt-tab:hover{color:var(--text)}
+.mgmt-tab.active{
+  color:var(--gold);border-bottom-color:var(--gold);
+  background:rgba(201,169,97,.05);
+}
+.mgmt-tab i{font-size:16px}
+.mgmt-content{
+  background:rgba(15,40,71,.4);border:1px solid var(--navy-light);
+  border-radius:16px;padding:28px;min-height:340px;
+}
+.mgmt-panel{display:none;animation:fadeIn .5s ease}
+.mgmt-panel.active{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.mgmt-left h3{
+  font-size:24px;color:var(--gold);margin-bottom:8px;
+  font-family:'Cormorant Garamond',serif;font-weight:600;
+}
+.mgmt-left .mgmt-sub{
+  font-size:13px;color:var(--teal-bright);margin-bottom:18px;
+  font-family:'JetBrains Mono',monospace;
+}
+.mgmt-left p{font-size:13px;color:var(--text-muted);line-height:1.7;margin-bottom:14px}
+.mgmt-left p strong{color:var(--cream)}
+.mgmt-features{display:flex;flex-direction:column;gap:8px}
+.feat-item{
+  display:flex;align-items:flex-start;gap:10px;
+  font-size:12px;color:var(--text);
+  padding:8px 12px;background:rgba(20,184,166,.05);
+  border-radius:8px;border-left:2px solid var(--teal);
+}
+.feat-item i{color:var(--teal-bright);margin-top:2px}
+.feat-item strong{color:var(--gold-soft)}
+
+/* Process state visualizer */
+.proc-visual{
+  background:rgba(10,25,41,.6);border-radius:12px;
+  padding:20px;display:flex;flex-direction:column;justify-content:center;
+}
+.proc-states{display:flex;justify-content:space-around;align-items:center;gap:10px;margin-bottom:16px}
+.proc-state{
+  text-align:center;padding:12px 8px;
+  border:1px solid var(--navy-light);border-radius:10px;
+  background:rgba(15,40,71,.5);min-width:80px;
+  transition:all .3s;
+}
+.proc-state.active{
+  border-color:var(--teal);background:rgba(20,184,166,.15);
+  box-shadow:0 0 20px var(--teal-glow);
+}
+.proc-state .state-icon{font-size:24px;margin-bottom:6px}
+.proc-state .state-name{font-size:11px;font-weight:600;color:var(--cream)}
+.proc-state .state-desc{font-size:9px;color:var(--text-muted);margin-top:2px}
+.proc-state.ready .state-icon{color:var(--warn)}
+.proc-state.running .state-icon{color:var(--success)}
+.proc-state.blocked .state-icon{color:var(--danger)}
+.proc-arrows{display:flex;justify-content:space-around;color:var(--text-dim);font-size:12px}
+
+/* Memory visualizer */
+.mem-visual{
+  background:rgba(10,25,41,.6);border-radius:12px;
+  padding:18px;
+}
+.mem-bar{
+  height:24px;background:var(--navy-deep);
+  border-radius:6px;overflow:hidden;
+  display:flex;margin-bottom:10px;border:1px solid var(--navy-light);
+}
+.mem-segment{
+  height:100%;display:flex;align-items:center;justify-content:center;
+  font-size:10px;font-weight:600;color:var(--navy-deep);
+  transition:all .3s;
+}
+.mem-segment.os{background:var(--gold);width:15%}
+.mem-segment.app1{background:var(--teal);width:25%}
+.mem-segment.app2{background:#A78BFA;width:20%}
+.mem-segment.free{background:rgba(20,184,166,.15);width:40%;color:var(--text-muted)}
+.mem-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:10px;color:var(--text-muted)}
+.mem-legend span{display:flex;align-items:center;gap:5px}
+.mem-legend .dot{width:8px;height:8px;border-radius:2px}
+.vm-info{
+  margin-top:14px;padding:10px;
+  background:rgba(201,169,97,.05);border-radius:8px;
+  border-left:2px solid var(--gold);
+  font-size:11px;color:var(--text-muted);
+}
+.vm-info strong{color:var(--gold)}
+
+/* File system tree */
+.file-tree{
+  background:rgba(10,25,41,.6);border-radius:12px;padding:18px;
+  font-family:'JetBrains Mono',monospace;font-size:12px;
+  color:var(--text-muted);
+}
+.tree-node{padding:3px 0;cursor:default}
+.tree-node .icon{color:var(--gold);margin-right:6px}
+.tree-node .icon.folder{color:var(--teal-bright)}
+.tree-node .name{color:var(--text)}
+.tree-node .perm{color:var(--text-dim);font-size:10px;margin-left:8px}
+.tree-children{padding-left:20px;border-left:1px dashed var(--navy-light);margin-left:6px}
+.fs-formats{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.fs-format{
+  padding:6px 12px;background:rgba(20,184,166,.08);
+  border:1px solid var(--teal);border-radius:6px;
+  font-size:11px;color:var(--teal-bright);
+  font-family:'JetBrains Mono',monospace;
+}
+
+/* I/O driver flow */
+.io-flow{
+  background:rgba(10,25,41,.6);border-radius:12px;padding:18px;
+}
+.io-step{
+  display:flex;align-items:center;gap:12px;
+  padding:10px;background:rgba(15,40,71,.5);
+  border-radius:8px;margin-bottom:8px;
+  border-left:3px solid var(--teal);
+}
+.io-step .num{
+  width:24px;height:24px;border-radius:50%;
+  background:var(--gold);color:var(--navy-deep);
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:700;flex-shrink:0;
+}
+.io-step .text{font-size:11px;color:var(--text);line-height:1.4}
+.io-step .text strong{color:var(--gold-soft)}
+.irq-badge{
+  display:inline-block;padding:3px 8px;
+  background:rgba(251,191,36,.15);border:1px solid var(--warn);
+  border-radius:4px;font-size:9px;color:var(--warn);
+  font-family:'JetBrains Mono',monospace;margin-top:6px;
+}
+
+/* Slide 10 - GUI */
+.ui-grid{
+  display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;margin-top:20px;
+}
+.ui-card{
+  background:linear-gradient(180deg,rgba(15,40,71,.6),rgba(20,55,94,.3));
+  border:1px solid var(--navy-light);border-radius:18px;
+  padding:24px;position:relative;overflow:hidden;
+  transition:all .3s;
+}
+.ui-card:hover{transform:translateY(-6px);border-color:var(--teal)}
+.ui-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+}
+.ui-card.gui::before{background:linear-gradient(90deg,var(--teal),var(--teal-bright))}
+.ui-card.cli::before{background:linear-gradient(90deg,var(--gold),var(--gold-soft))}
+.ui-card.nui::before{background:linear-gradient(90deg,#A78BFA,#F472B6)}
+.ui-card-head{
+  display:flex;align-items:center;gap:12px;margin-bottom:18px;
+}
+.ui-card-head .ui-icon{
+  width:48px;height:48px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;font-size:20px;
+}
+.ui-card.gui .ui-icon{background:rgba(20,184,166,.15);color:var(--teal-bright)}
+.ui-card.cli .ui-icon{background:rgba(201,169,97,.15);color:var(--gold)}
+.ui-card.nui .ui-icon{background:rgba(167,139,250,.15);color:#A78BFA}
+.ui-card-head h3{font-size:18px;color:var(--cream);font-weight:600}
+.ui-card-head .ui-full{font-size:10px;color:var(--text-muted);letter-spacing:1px}
+
+/* GUI mock */
+.gui-mock{
+  background:#E8E0D0;border-radius:8px;padding:10px;margin:14px 0;
+  border:1px solid #ccc;
+}
+.gui-titlebar{
+  background:linear-gradient(90deg,var(--navy),var(--navy-mid));
+  padding:5px 8px;border-radius:5px 5px 0 0;
+  display:flex;align-items:center;gap:6px;
+}
+.gui-titlebar .dot{width:8px;height:8px;border-radius:50%}
+.gui-titlebar .dot.r{background:#FF5F56}
+.gui-titlebar .dot.y{background:#FFBD2E}
+.gui-titlebar .dot.g{background:#27C93F}
+.gui-titlebar .title{color:white;font-size:9px;margin-left:6px}
+.gui-content{
+  background:white;padding:10px;border-radius:0 0 5px 5px;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:6px;
+}
+.gui-icon{
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+}
+.gui-icon .ic{
+  width:24px;height:24px;border-radius:4px;
+  background:linear-gradient(135deg,var(--teal),var(--navy-light));
+  display:flex;align-items:center;justify-content:center;
+  color:white;font-size:10px;
+}
+.gui-icon .lbl{font-size:8px;color:#333}
+
+/* CLI mock */
+.cli-mock{
+  background:#0A1929;border:1px solid var(--navy-light);
+  border-radius:8px;padding:12px;margin:14px 0;
+  font-family:'JetBrains Mono',monospace;font-size:11px;
+  color:var(--success);min-height:120px;
+}
+.cli-line{margin-bottom:4px}
+.cli-line .prompt{color:var(--teal-bright)}
+.cli-line .cmd{color:var(--cream)}
+.cli-line .out{color:var(--text-muted)}
+
+/* NUI mock */
+.nui-mock{
+  background:linear-gradient(135deg,#1A1F3A,#2D1B4E);
+  border-radius:12px;padding:14px;margin:14px 0;
+  display:flex;flex-direction:column;gap:8px;
+}
+.nui-wave{
+  display:flex;align-items:center;justify-content:center;gap:3px;
+  height:30px;
+}
+.nui-wave .bar{
+  width:3px;background:#A78BFA;border-radius:2px;
+  animation:wave 1.2s ease-in-out infinite;
+}
+.nui-wave .bar:nth-child(1){height:10px;animation-delay:0s}
+.nui-wave .bar:nth-child(2){height:20px;animation-delay:.1s}
+.nui-wave .bar:nth-child(3){height:30px;animation-delay:.2s}
+.nui-wave .bar:nth-child(4){height:25px;animation-delay:.3s}
+.nui-wave .bar:nth-child(5){height:15px;animation-delay:.4s}
+.nui-wave .bar:nth-child(6){height:22px;animation-delay:.5s}
+.nui-wave .bar:nth-child(7){height:12px;animation-delay:.6s}
+@keyframes wave{0%,100%{transform:scaleY(.5)}50%{transform:scaleY(1)}}
+.nui-text{
+  text-align:center;color:#F472B6;font-size:11px;font-style:italic;
+}
+
+.ui-features{display:flex;flex-direction:column;gap:6px;margin-top:14px}
+.ui-feat{
+  display:flex;align-items:center;gap:8px;
+  font-size:11px;color:var(--text-muted);
+}
+.ui-feat i{color:var(--teal);font-size:10px}
+.ui-feat strong{color:var(--cream)}
+
+/* Slide 12 - Comparison */
+.compare-table{
+  margin-top:20px;
+  background:rgba(15,40,71,.4);
+  border:1px solid var(--navy-light);border-radius:16px;
+  overflow:hidden;
+}
+.compare-row{
+  display:grid;grid-template-columns:200px 1fr 1fr;
+  border-bottom:1px solid var(--navy-light);
+}
+.compare-row:last-child{border-bottom:none}
+.compare-row.head{
+  background:rgba(20,55,94,.5);
+  font-weight:600;
+}
+.compare-cell{
+  padding:16px 20px;font-size:13px;color:var(--text);
+  border-right:1px solid var(--navy-light);
+}
+.compare-cell:last-child{border-right:none}
+.compare-cell.head{font-size:14px;font-weight:600}
+.compare-cell.gui-h{color:var(--teal-bright)}
+.compare-cell.cli-h{color:var(--gold)}
+.compare-cell .label{color:var(--text-muted);font-size:11px;text-transform:uppercase;letter-spacing:1px}
+.compare-cell code{
+  background:rgba(20,184,166,.1);padding:2px 6px;border-radius:4px;
+  font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--teal-bright);
+}
+
+/* Slide 13 - End to end flow */
+.flow-container{
+  margin-top:20px;
+  background:rgba(15,40,71,.4);border:1px solid var(--navy-light);
+  border-radius:20px;padding:30px;
+}
+.flow-steps{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:16px;
+  margin-bottom:24px;
+}
+.flow-step{
+  background:linear-gradient(180deg,rgba(15,40,71,.8),rgba(20,55,94,.4));
+  border:1px solid var(--navy-light);border-radius:14px;
+  padding:18px;position:relative;cursor:pointer;
+  transition:all .3s;
+}
+.flow-step:hover,.flow-step.active{
+  border-color:var(--gold);background:linear-gradient(180deg,rgba(201,169,97,.1),rgba(20,55,94,.4));
+  transform:translateY(-4px);
+}
+.flow-step .step-num{
+  position:absolute;top:-12px;left:18px;
+  width:28px;height:28px;border-radius:50%;
+  background:var(--gold);color:var(--navy-deep);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:13px;font-family:'JetBrains Mono',monospace;
+}
+.flow-step .step-icon{
+  font-size:28px;margin:8px 0 12px;
+  display:block;
+}
+.flow-step.s1 .step-icon{color:var(--gold)}
+.flow-step.s2 .step-icon{color:var(--teal-bright)}
+.flow-step.s3 .step-icon{color:#A78BFA}
+.flow-step.s4 .step-icon{color:var(--success)}
+.flow-step h4{font-size:13px;color:var(--cream);margin-bottom:6px}
+.flow-step p{font-size:11px;color:var(--text-muted);line-height:1.5}
+
+.flow-detail{
+  background:rgba(10,25,41,.6);border:1px solid var(--navy-light);
+  border-radius:12px;padding:20px;min-height:100px;
+  display:flex;align-items:center;gap:24px;
+}
+.flow-detail-icon{
+  width:60px;height:60px;border-radius:14px;
+  background:linear-gradient(135deg,var(--gold),var(--navy-light));
+  display:flex;align-items:center;justify-content:center;
+  font-size:24px;color:var(--cream);flex-shrink:0;
+}
+.flow-detail-content h4{
+  font-size:16px;color:var(--gold);margin-bottom:6px;
+  font-family:'Cormorant Garamond',serif;font-weight:600;
+}
+.flow-detail-content p{font-size:13px;color:var(--text-muted);line-height:1.6}
+.flow-detail-content .code{
+  margin-top:8px;font-family:'JetBrains Mono',monospace;
+  font-size:11px;color:var(--teal-bright);
+  background:rgba(20,184,166,.05);padding:6px 10px;border-radius:6px;
+  display:inline-block;
+}
+
+/* Slide 14-15 - Case studies */
+.case-container{
+  display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:20px;
+}
+.case-card{
+  background:linear-gradient(180deg,rgba(15,40,71,.6),rgba(20,55,94,.3));
+  border:1px solid var(--navy-light);border-radius:18px;
+  padding:26px;position:relative;
+}
+.case-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--danger),var(--warn));
+  border-radius:18px 18px 0 0;
+}
+.case-header{
+  display:flex;align-items:center;gap:14px;margin-bottom:18px;
+  padding-bottom:14px;border-bottom:1px solid var(--navy-light);
+}
+.case-icon{
+  width:48px;height:48px;border-radius:12px;
+  background:rgba(229,115,115,.15);color:var(--danger);
+  display:flex;align-items:center;justify-content:center;font-size:20px;
+}
+.case-header h3{font-size:18px;color:var(--cream);font-weight:600}
+.case-header .case-tag{
+  font-size:10px;color:var(--danger);text-transform:uppercase;
+  letter-spacing:1px;font-weight:600;
+}
+.case-scenario{
+  background:rgba(229,115,115,.05);border-left:3px solid var(--danger);
+  padding:12px 14px;border-radius:8px;
+  font-size:13px;color:var(--text);font-style:italic;
+  margin-bottom:18px;
+}
+.case-analysis h4{
+  font-size:13px;color:var(--gold);margin-bottom:10px;
+  text-transform:uppercase;letter-spacing:1px;
+}
+.case-steps{display:flex;flex-direction:column;gap:8px}
+.case-step{
+  display:flex;gap:10px;font-size:12px;color:var(--text-muted);
+  line-height:1.5;
+}
+.case-step .step-num{
+  width:20px;height:20px;border-radius:50%;
+  background:rgba(201,169,97,.15);color:var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  font-size:10px;font-weight:700;flex-shrink:0;
+  font-family:'JetBrains Mono',monospace;
+}
+.case-step strong{color:var(--cream)}
+.case-step .keyword{color:var(--teal-bright);font-family:'JetBrains Mono',monospace;font-size:11px}
+
+.case-solution{
+  margin-top:14px;padding:12px 14px;
+  background:rgba(74,222,128,.08);border-left:3px solid var(--success);
+  border-radius:8px;
+  font-size:12px;color:var(--text);line-height:1.6;
+}
+.case-solution strong{color:var(--success)}
+
+/* Slide 16 - Quiz */
+.quiz-container{
+  margin-top:20px;
+  background:rgba(15,40,71,.4);border:1px solid var(--navy-light);
+  border-radius:20px;padding:30px;
+}
+.quiz-header{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:24px;padding-bottom:16px;
+  border-bottom:1px solid var(--navy-light);
+}
+.quiz-progress{
+  display:flex;align-items:center;gap:12px;
+}
+.quiz-dots{display:flex;gap:6px}
+.quiz-dot{
+  width:10px;height:10px;border-radius:50%;
+  background:rgba(255,255,255,.1);transition:all .3s;
+}
+.quiz-dot.active{background:var(--gold);transform:scale(1.3)}
+.quiz-dot.correct{background:var(--success)}
+.quiz-dot.wrong{background:var(--danger)}
+.quiz-score{
+  font-family:'JetBrains Mono',monospace;font-size:13px;
+  color:var(--text-muted);
+}
+.quiz-score .score-val{color:var(--gold);font-weight:700}
+
+.quiz-question{
+  font-size:18px;color:var(--cream);font-weight:500;
+  margin-bottom:20px;line-height:1.5;
+}
+.quiz-question .q-num{
+  color:var(--gold);font-family:'JetBrains Mono',monospace;
+  margin-right:8px;font-weight:700;
+}
+.quiz-options{display:flex;flex-direction:column;gap:10px}
+.quiz-opt{
+  padding:14px 18px;
+  background:rgba(15,40,71,.5);border:1px solid var(--navy-light);
+  border-radius:10px;cursor:pointer;
+  transition:all .25s;font-size:14px;color:var(--text);
+  display:flex;align-items:center;gap:12px;
+}
+.quiz-opt:hover{border-color:var(--teal);background:rgba(20,184,166,.05);transform:translateX(4px)}
+.quiz-opt .opt-letter{
+  width:28px;height:28px;border-radius:50%;
+  background:var(--navy-deep);border:1px solid var(--navy-light);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:12px;color:var(--gold);
+  font-family:'JetBrains Mono',monospace;flex-shrink:0;
+}
+.quiz-opt.correct{
+  background:rgba(74,222,128,.1);border-color:var(--success);
+}
+.quiz-opt.correct .opt-letter{background:var(--success);color:var(--navy-deep);border-color:var(--success)}
+.quiz-opt.wrong{
+  background:rgba(229,115,115,.1);border-color:var(--danger);
+}
+.quiz-opt.wrong .opt-letter{background:var(--danger);color:white;border-color:var(--danger)}
+.quiz-opt.disabled{pointer-events:none;opacity:.6}
+
+.quiz-feedback{
+  margin-top:18px;padding:16px;
+  background:rgba(20,184,166,.05);border-radius:10px;
+  border-left:3px solid var(--teal);
+  font-size:13px;color:var(--text-muted);line-height:1.6;
+  display:none;
+}
+.quiz-feedback.show{display:block;animation:fadeIn .4s ease}
+.quiz-feedback strong{color:var(--gold)}
+.quiz-feedback .correct-icon{color:var(--success);margin-right:6px}
+.quiz-feedback .wrong-icon{color:var(--danger);margin-right:6px}
+
+.quiz-nav{
+  margin-top:20px;display:flex;justify-content:space-between;align-items:center;
+}
+.quiz-btn{
+  padding:10px 22px;background:var(--navy);border:1px solid var(--navy-light);
+  border-radius:8px;color:var(--text);cursor:pointer;
+  font-family:inherit;font-size:13px;font-weight:500;
+  transition:all .3s;display:flex;align-items:center;gap:8px;
+}
+.quiz-btn:hover:not(:disabled){background:var(--teal);border-color:var(--teal);color:var(--navy-deep)}
+.quiz-btn:disabled{opacity:.4;cursor:not-allowed}
+.quiz-btn.primary{background:var(--gold);color:var(--navy-deep);border-color:var(--gold)}
+.quiz-btn.primary:hover:not(:disabled){background:var(--gold-bright);border-color:var(--gold-bright);color:var(--navy-deep)}
+
+/* Slide 17 - Reflection */
+.reflection-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:20px;
+}
+.reflect-card{
+  background:linear-gradient(180deg,rgba(15,40,71,.6),rgba(20,55,94,.3));
+  border:1px solid var(--navy-light);border-radius:18px;
+  padding:28px;position:relative;overflow:hidden;
+}
+.reflect-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--gold),var(--teal));
+}
+.reflect-icon{
+  width:56px;height:56px;border-radius:14px;
+  background:linear-gradient(135deg,var(--gold),var(--navy-light));
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;color:var(--cream);margin-bottom:18px;
+}
+.reflect-card h3{
+  font-size:22px;color:var(--gold);margin-bottom:14px;
+  font-family:'Cormorant Garamond',serif;font-weight:600;
+}
+.reflect-card p{
+  font-size:14px;color:var(--text-muted);line-height:1.8;
+  margin-bottom:14px;
+}
+.reflect-card p strong{color:var(--cream)}
+.reflect-quote{
+  font-style:italic;color:var(--teal-bright);
+  padding-left:14px;border-left:2px solid var(--teal);
+  font-size:13px;line-height:1.7;
+}
+
+.stats-reflect{display:flex;flex-direction:column;gap:14px;margin-top:14px}
+.stat-reflect{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:12px 14px;background:rgba(10,25,41,.5);
+  border-radius:10px;border-left:3px solid var(--teal);
+}
+.stat-reflect .label{font-size:12px;color:var(--text-muted)}
+.stat-reflect .val{
+  font-size:18px;color:var(--gold);font-weight:700;
+  font-family:'Cormorant Garamond',serif;
+}
+
+/* Slide 18 - Closing */
+.closing{
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  min-height:100vh;text-align:center;
+}
+.closing-arabic{
+  font-size:48px;color:var(--gold);
+  margin-bottom:30px;
+  text-shadow:0 0 40px var(--gold-glow);
+}
+.closing-ornament{
+  width:80px;height:1px;margin:0 auto 24px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+}
+.closing-title{
+  font-size:42px;color:var(--cream);margin-bottom:18px;
+  font-family:'Cormorant Garamond',serif;font-weight:600;
+}
+.closing-text{
+  font-size:16px;color:var(--text-muted);
+  max-width:680px;margin:0 auto 30px;line-height:1.8;
+}
+.closing-text strong{color:var(--teal-bright)}
+.closing-dua{
+  background:linear-gradient(135deg,rgba(201,169,97,.1),rgba(20,184,166,.05));
+  border:1px solid var(--gold);border-radius:18px;
+  padding:24px 36px;margin-top:20px;max-width:700px;
+}
+.closing-dua-arabic{
+  font-size:28px;color:var(--gold-soft);
+  margin-bottom:12px;line-height:1.8;
+}
+.closing-dua-trans{
+  font-size:13px;color:var(--text-muted);font-style:italic;
+}
+
+/* Slide 19 - Bridge */
+.bridge-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:20px;
+}
+.bridge-card{
+  background:linear-gradient(180deg,rgba(15,40,71,.6),rgba(20,55,94,.3));
+  border:1px solid var(--navy-light);border-radius:18px;
+  padding:28px;
+}
+.bridge-card.current::before{
+  content:'SELESAI';position:absolute;top:14px;right:14px;
+  padding:3px 10px;background:rgba(74,222,128,.15);
+  color:var(--success);font-size:9px;font-weight:600;
+  letter-spacing:1px;border-radius:4px;border:1px solid var(--success);
+}
+.bridge-card.next::before{
+  content:'BERIKUTNYA';position:absolute;top:14px;right:14px;
+  padding:3px 10px;background:rgba(201,169,97,.15);
+  color:var(--gold);font-size:9px;font-weight:600;
+  letter-spacing:1px;border-radius:4px;border:1px solid var(--gold);
+}
+.bridge-card{position:relative}
+.bridge-card h3{
+  font-size:22px;color:var(--cream);margin-bottom:8px;
+  font-family:'Cormorant Garamond',serif;font-weight:600;
+}
+.bridge-card .bridge-sub{
+  font-size:12px;color:var(--teal-bright);margin-bottom:18px;
+  font-family:'JetBrains Mono',monospace;
+}
+.bridge-card p{
+  font-size:13px;color:var(--text-muted);line-height:1.7;margin-bottom:14px;
+}
+.bridge-topics{display:flex;flex-direction:column;gap:8px}
+.bridge-topic{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 12px;background:rgba(10,25,41,.5);
+  border-radius:8px;font-size:12px;color:var(--text);
+}
+.bridge-topic i{color:var(--teal)}
+.bridge-topic .num{
+  font-family:'JetBrains Mono',monospace;color:var(--gold);
+  font-weight:700;font-size:11px;
+}
+
+/* Helper utilities */
+.flex{display:flex}
+.gap-12{gap:12px}
+.mt-20{margin-top:20px}
+.text-center{text-align:center}
+
+/* Responsive */
+@media(max-width:1100px){
+  .slide{padding:50px 40px 70px}
+  .cover-title{font-size:54px}
+  .verse-container,.os-essence,.case-container,.reflection-grid,.bridge-grid{grid-template-columns:1fr}
+  .ui-grid{grid-template-columns:1fr}
+  .flow-steps{grid-template-columns:1fr 1fr}
+  .compare-row{grid-template-columns:120px 1fr 1fr}
+}
+</style>
+</head>
+<body>
+<div class="pattern-bg"></div>
+<div class="particles" id="particles"></div>
+
+<div class="progress" id="progress"></div>
+
+<div class="nav-dots" id="navDots"></div>
+
+<button class="nav-arrow nav-prev" id="prevBtn"><i class="fa-solid fa-chevron-left"></i></button>
+<button class="nav-arrow nav-next" id="nextBtn"><i class="fa-solid fa-chevron-right"></i></button>
+
+<button class="fs-toggle" id="fsToggle" title="Fullscreen (F)"><i class="fa-solid fa-expand" id="fsIcon"></i></button>
+
+<div class="slide-counter">
+  <span class="current" id="curSlide">01</span> / <span id="totalSlides">19</span>
+</div>
+
+<div class="presentation">
+
+<!-- SLIDE 1: COVER -->
+<section class="slide active" data-slide="1">
+  <div class="cover">
+    <div class="cover-decoration tl"><i class="fa-solid fa-star-of-life"></i></div>
+    <div class="cover-decoration br"><i class="fa-solid fa-star-of-life"></i></div>
+    
+    <div class="cover-bismillah arabic">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+    <div class="cover-ornament"></div>
+    
+    <div class="cover-tag">Informatika • Fase E • Pertemuan 2</div>
+    <h1 class="cover-title display">Jembatan Interaksi</h1>
+    <p class="cover-subtitle">Menghubungkan Manusia, Antarmuka, dan Sistem Operasi — Memahami Mekanisme Internal Interaksi Sistem Komputer secara Utuh</p>
+    
+    <div class="cover-meta">
+      <div class="meta-item">
+        <i class="fa-solid fa-school"></i>
+        <span><strong>SMA Progresif</strong> Bumi Shalawat Sidoarjo</span>
+      </div>
+      <div class="meta-item">
+        <i class="fa-solid fa-graduation-cap"></i>
+        <span>Kelas <strong>X</strong> • 2 JP × 40 Menit</span>
+      </div>
+      <div class="meta-item">
+        <i class="fa-solid fa-microchip"></i>
+        <span>Sistem <strong>Komputer & IMK</strong></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 2: ISLAMIC VALUE -->
+<section class="slide" data-slide="2">
+  <div class="section-tag"><span class="dot"></span>Bagian 1 • Islamic Value</div>
+  <h2 class="section-title display">Nilai Quranik: <span class="accent">Li-Ta'arafu</span> — Jembatan Saling Mengenal</h2>
+  <p class="section-desc">Komunikasi yang efektif berakar dari prinsip saling mengenal. Dalam komputasi, manusia dan mesin membutuhkan jembatan perantara agar bahasa manusia dapat diterjemahkan menjadi sinyal biner perangkat keras secara harmonis dan bebas distorsi.</p>
+  
+  <div class="verse-container">
+    <div class="verse-card arabic-card">
+      <div class="verse-arabic arabic">يَا أَيُّهَا النَّاسُ إِنَّا خَلَقْنَاكُم مِّن ذَكَرٍ وَأُنثَىٰ وَجَعَلْنَاكُمْ شُعُوبًا وَقَبَائِلَ لِتَعَارَفُوا</div>
+      <div class="verse-ref">QS. Al-Hujurat: 13</div>
+    </div>
+    <div class="verse-card meaning-card">
+      <h3><i class="fa-solid fa-lightbulb"></i> Makna Mendalam (Meaningful)</h3>
+      <p class="verse-translation">"Wahai manusia, sungguh Kami telah menciptakan kamu dari seorang laki-laki dan seorang perempuan, kemudian Kami jadikan kamu berbangsa-bangsa dan bersuku-suku agar kamu saling mengenal (li-ta'arafu)."</p>
+      <p class="meaning-text">Allah SWT menciptakan perbedaan agar terjadi komunikasi dan pengenalan timbal balik. Prinsip ini berlaku universal — termasuk dalam relasi <strong>manusia dan mesin</strong>. Tanpa <strong>antarmuka</strong> sebagai penerjemah dan <strong>sistem operasi</strong> sebagai mediator, perintah manusia tidak akan pernah sampai ke sirkuit-sirkuit hardware. Komputasi yang harmonis lahir dari "saling mengenal" antara brainware dan hardware melalui perantara yang adil dan presisi.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 3: MIND MAP -->
+<section class="slide" data-slide="3">
+  <div class="section-tag"><span class="dot"></span>Bagian 1 • Peta Konsep</div>
+  <h2 class="section-title display">Peta Konsep: <span class="accent">Alur Interaksi</span> Komputer</h2>
+  <p class="section-desc">Setiap klik, ketikan, dan sentuhan kita melewati rangkaian panjang yang terstruktur. Berikut peta konsep alur interaksi end-to-end dari manusia hingga perangkat keras.</p>
+  
+  <div class="mindmap-container">
+    <div class="mindmap">
+      <div class="mm-node n1" data-info="Pengguna manusia yang memberi instruksi melalui pikiran, keinginan, dan aksi fisik (klik, ketik, sentuh, suara).">
+        <i class="fa-solid fa-brain"></i>
+        <div class="mm-title">Brainware</div>
+        <div class="mm-sub">Manusia</div>
+      </div>
+      <div class="mm-arrow"><i class="fa-solid fa-arrow-right-long"></i></div>
+      <div class="mm-node n2" data-info="Lapisan yang dilihat dan disentuh pengguna: tombol, ikon, jendela, terminal. Menerjemahkan intent manusia menjadi sinyal terstruktur.">
+        <i class="fa-solid fa-window-restore"></i>
+        <div class="mm-title">User Interface</div>
+        <div class="mm-sub">GUI / CLI / NUI</div>
+      </div>
+      <div class="mm-arrow"><i class="fa-solid fa-arrow-right-long"></i></div>
+      <div class="mm-node n3" data-info="Program aplikasi (Word, Browser, Game) yang menerima perintah dari UI dan meneruskannya ke OS melalui System Call.">
+        <i class="fa-solid fa-window-maximize"></i>
+        <div class="mm-title">Aplikasi</div>
+        <div class="mm-sub">Layer Aplikasi</div>
+      </div>
+      <div class="mm-arrow"><i class="fa-solid fa-arrow-right-long"></i></div>
+      <div class="mm-node n4" data-info="Jantung sistem: Kernel mengalokasikan CPU, RAM, dan validasi perizinan. Menerima System Call dari aplikasi.">
+        <i class="fa-solid fa-microchip"></i>
+        <div class="mm-title">OS (Kernel)</div>
+        <div class="mm-sub">Resource Manager</div>
+      </div>
+      <div class="mm-arrow"><i class="fa-solid fa-arrow-right-long"></i></div>
+      <div class="mm-node n5" data-info="Perangkat lunak khusus yang menerjemahkan perintah OS menjadi instruksi spesifik untuk merek/tipe hardware tertentu.">
+        <i class="fa-solid fa-plug"></i>
+        <div class="mm-title">Device Driver</div>
+        <div class="mm-sub">Penerjemah HW</div>
+      </div>
+      <div class="mm-arrow"><i class="fa-solid fa-arrow-right-long"></i></div>
+      <div class="mm-node n6" data-info="Komponen fisik: CPU, RAM, SSD, GPU, Printer, Monitor. Hanya memahami sinyal listrik biner 0 dan 1.">
+        <i class="fa-solid fa-server"></i>
+        <div class="mm-title">Hardware</div>
+        <div class="mm-sub">Sirkuit Fisik</div>
+      </div>
+    </div>
+    
+    <div class="mm-detail" id="mmDetail">
+      <i class="fa-solid fa-hand-pointer"></i>
+      <div>
+        <strong style="color:var(--cream)">Klik salah satu node</strong> untuk melihat penjelasan detail peran setiap lapisan dalam alur interaksi sistem komputer.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 4: DAILY APPLICATION & QUOTE -->
+<section class="slide" data-slide="4">
+  <div class="section-tag"><span class="dot"></span>Bagian 1 • Penerapan Sehari-hari</div>
+  <h2 class="section-title display">Mengapa UI/UX & OS <span class="accent">Menentukan Nasib Jutaan Pengguna</span></h2>
+  <p class="section-desc">Setiap hari, miliaran interaksi terjadi di layar gawai. Sebuah antarmuka yang buruk atau sistem operasi yang lambat dapat menghancurkan pengalaman, produktivitas, bahkan keselamatan pengguna.</p>
+  
+  <div class="daily-grid">
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="stat-card">
+        <div class="stat-icon"><i class="fa-solid fa-mobile-screen"></i></div>
+        <div class="stat-info">
+          <h4>Pengguna Smartphone Global</h4>
+          <div class="stat-num">6.8 Miliar</div>
+          <p>Bergantung pada OS mobile & antarmuka sentuh setiap hari</p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon"><i class="fa-solid fa-clock"></i></div>
+        <div class="stat-info">
+          <h4>Rata-rata Waktu Interaksi Harian</h4>
+          <div class="stat-num">4.8 Jam</div>
+          <p>Pengguna menyentuh layar ratusan kali — UI menentukan kenyamanan</p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon"><i class="fa-solid fa-bolt"></i></div>
+        <div class="stat-info">
+          <h4>Kecepatan Respon yang Terasa "Instan"</h4>
+          <div class="stat-num">&lt; 100 ms</div>
+          <p>OS harus menjadwalkan proses agar terasa mulus tanpa lag</p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+        <div class="stat-info">
+          <h4>Pengguna Meninggalkan Aplikasi</h4>
+          <div class="stat-num">88%</div>
+          <p>Tidak kembali setelah pengalaman UI/UX yang buruk</p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="quote-card">
+      <div class="quote-text">"Antarmuka yang baik adalah antarmuka yang tidak terasa keberadaannya — pengguna fokus pada tujuannya, bukan pada alatnya. Sistem operasi yang hebat adalah yang menjadi panggung tak terlihat di balik setiap aksi."</div>
+      <div class="quote-author">— Filosofi Desain Interaksi Modern</div>
+      
+      <div style="margin-top:24px;padding-top:20px;border-top:1px dashed var(--gold)">
+        <div style="font-size:12px;color:var(--gold-soft);margin-bottom:10px;font-weight:600">
+          <i class="fa-solid fa-quote-right"></i> Quote of the Day
+        </div>
+        <p style="font-size:14px;color:var(--text);font-style:italic;line-height:1.7;font-family:'Cormorant Garamond',serif">
+          "Menyempurnakan interaksi manusia dan mesin adalah bentuk ihsan dalam pemanfaatan ilmu — sebagaimana kita menyempurnakan ibadah, kita pun menyempurnakan karya akal."
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 5: GAME ZONE -->
+<section class="slide" data-slide="5">
+  <div class="section-tag"><span class="dot"></span>Bagian 2 • Zona Alfa & Apersepsi (Joyful)</div>
+  <h2 class="section-title display">Game: <span class="accent">"Aku Perintah, Kamu Jalankan!"</span></h2>
+  <p class="section-desc">Simulasi dua arah antara pemberi input (pengguna) dan penerima instruksi (komputer). Pelajaran utama: komputer bekerja kaku sesuai perintah tanpa asumsi — itulah mengapa kita butuh antarmuka yang presisi.</p>
+  
+  <div class="game-container">
+    <div class="game-instruction">
+      <h3>Aturan Main</h3>
+      <p>Klik salah satu perintah di kiri. Lihat bagaimana "komputer" di kanan menafsirkan secara harfiah — tanpa konteks, tanpa asumsi.</p>
+    </div>
+    
+    <div class="game-stage">
+      <div class="game-panel user">
+        <div class="panel-header">
+          <i class="fa-solid fa-user"></i>
+          <h4>Manusia (Anda)</h4>
+        </div>
+        <div class="panel-body">
+          <div class="command-btns">
+            <button class="cmd-btn" data-cmd="buka">
+              <i class="fa-solid fa-folder-open"></i> "Buka file itu!"
+            </button>
+            <button class="cmd-btn" data-cmd="hapus">
+              <i class="fa-solid fa-trash"></i> "Hapus yang ini!"
+            </button>
+            <button class="cmd-btn" data-cmd="cetak">
+              <i class="fa-solid fa-print"></i> "Cetak dokumen!"
+            </button>
+            <button class="cmd-btn" data-cmd="matikan">
+              <i class="fa-solid fa-power-off"></i> "Matikan lampu!"
+            </button>
+          </div>
+        </div>
+      </div>
+      
+      <div class="game-connector">
+        <i class="fa-solid fa-arrow-right-arrow-left"></i>
+      </div>
+      
+      <div class="game-panel cpu">
+        <div class="panel-header">
+          <i class="fa-solid fa-desktop"></i>
+          <h4>Komputer (Literal)</h4>
+        </div>
+        <div class="panel-body">
+          <div class="cpu-response" id="cpuResponse">
+            <span style="color:var(--text-muted)">Menunggu perintah...</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="game-lesson">
+      <strong>Pelajaran:</strong> Tanpa antarmuka yang menerjemahkan maksud manusia menjadi instruksi presisi (path file, parameter, target), komputer akan kebingungan. Inilah fungsi utama <strong>User Interface</strong> dan <strong>System Call</strong> di dalam OS.
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 6: OS ESSENCE -->
+<section class="slide" data-slide="6">
+  <div class="section-tag"><span class="dot"></span>Bagian 3 • Eksplorasi Sistem Operasi</div>
+  <h2 class="section-title display">Hakikat & Posisi <span class="accent">Sistem Operasi</span></h2>
+  <p class="section-desc">Mengapa hardware tanpa OS hanya tumpukan sirkuit mati? Sistem operasi adalah napas pertama yang menghidupkan mesin — menjadikannya resource allocator dan control program sekaligus.</p>
+  
+  <div class="os-essence">
+    <div class="essence-left">
+      <h3>OS: Jantung yang Menghidupkan Mesin</h3>
+      <p class="essence-text">
+        Bayangkan sebuah CPU berkecepatan 4 GHz, RAM 16 GB, dan SSD 1 TB — semuanya tergeletak di meja dalam keadaan terpisah. Tanpa sistem operasi, itu hanyalah <strong>tumpukan sirkuit mati</strong>. OS adalah lapisan perangkat lunak pertama yang dimuat ke memori saat komputer dinyalakan (melalui bootloader), dan ia tidak pernah berhenti bekerja selama komputer hidup.
+      </p>
+      <p class="essence-text">
+        OS berperan ganda — sebagai <strong>resource allocator</strong> yang membagi sumber daya secara adil di antara banyak program, dan sebagai <strong>control program</strong> yang mencegah program berperilaku liar dan merusak sistem.
+      </p>
+      
+      <div class="essence-roles">
+        <div class="role-item">
+          <div class="role-icon"><i class="fa-solid fa-scale-balanced"></i></div>
+          <div class="role-info">
+            <h4>Resource Allocator</h4>
+            <p>Mengalokasikan CPU time, ruang RAM, akses disk, dan perangkat I/O ke setiap program yang membutuhkan, secara adil dan efisien.</p>
+          </div>
+        </div>
+        <div class="role-item">
+          <div class="role-icon"><i class="fa-solid fa-shield-halved"></i></div>
+          <div class="role-info">
+            <h4>Control Program</h4>
+            <p>Mengawasi eksekusi program, mencegah error dan konflik, menjaga keamanan serta isolasi antar proses.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="os-visual">
+      <div class="os-orbit orbit-1">
+        <div class="orbit-icon"><i class="fa-solid fa-microchip"></i></div>
+      </div>
+      <div class="os-orbit orbit-2">
+        <div class="orbit-icon"><i class="fa-solid fa-memory"></i></div>
+      </div>
+      <div class="os-circle">
+        <i class="fa-solid fa-gear"></i>
+        <span>Operating System</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 7: LAYER STRUCTURE -->
+<section class="slide" data-slide="7">
+  <div class="section-tag"><span class="dot"></span>Bagian 3 • Struktur Lapisan</div>
+  <h2 class="section-title display">Struktur Lapisan <span class="accent">Sistem Komputer</span></h2>
+  <p class="section-desc">Sistem komputer tersusun dalam hierarki yang ketat. Setiap lapisan hanya berkomunikasi dengan lapisan di bawahnya melalui antarmuka yang terdefinisi — tidak boleh melompat.</p>
+  
+  <div class="layer-stack">
+    <div class="layer l1">
+      <div class="layer-num">1</div>
+      <div class="layer-icon"><i class="fa-solid fa-user"></i></div>
+      <div class="layer-name">User / Brainware<span class="sub">Manusia pengguna akhir</span></div>
+      <div class="layer-desc">Pengguna yang berinteraksi melalui gerakan, klik, ketikan, atau suara. Tidak menyentuh kode secara langsung.</div>
+    </div>
+    <div class="layer l2">
+      <div class="layer-num">2</div>
+      <div class="layer-icon"><i class="fa-solid fa-window-restore"></i></div>
+      <div class="layer-name">Application Layer<span class="sub">Browser, Word, Game, IDE</span></div>
+      <div class="layer-desc">Program yang dijalankan pengguna. Mengirim permintaan ke OS melalui System Call — tidak pernah mengakses hardware langsung.</div>
+    </div>
+    <div class="layer l3">
+      <div class="layer-num">3</div>
+      <div class="layer-icon"><i class="fa-solid fa-terminal"></i></div>
+      <div class="layer-name">Shell (UI Layer)<span class="sub">GUI / CLI / NUI</span></div>
+      <div class="layer-desc">Lapisan terluar OS yang dilihat pengguna. Menerjemahkan aksi pengguna menjadi perintah sistem yang terstruktur.</div>
+    </div>
+    <div class="layer l4">
+      <div class="layer-num">4</div>
+      <div class="layer-icon"><i class="fa-solid fa-microchip"></i></div>
+      <div class="layer-name">Kernel<span class="sub">Jantung sistem operasi</span></div>
+      <div class="layer-desc">Menjalankan fungsi inti: penjadwalan CPU, manajemen memori, sistem berkas, dan driver. Berjalan dalam mode privilese (kernel mode).</div>
+    </div>
+    <div class="layer l5">
+      <div class="layer-num">5</div>
+      <div class="layer-icon"><i class="fa-solid fa-server"></i></div>
+      <div class="layer-name">Hardware Layer<span class="sub">CPU, RAM, Disk, I/O</span></div>
+      <div class="layer-desc">Komponen fisik. Hanya memahami sinyal listrik biner (0 dan 1) — tidak mengenal bahasa manusia atau program.</div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 8: 4 MANAGEMENT FUNCTIONS -->
+<section class="slide" data-slide="8">
+  <div class="section-tag"><span class="dot"></span>Bagian 3 • 4 Fungsi Manajemen OS</div>
+  <h2 class="section-title display">Empat Pilar <span class="accent">Manajemen OS</span></h2>
+  <p class="section-desc">Sistem operasi menjalankan empat fungsi manajemen utama yang menjamin keseimbangan, kecepatan, dan kestabilan sistem secara simultan.</p>
+  
+  <div class="mgmt-tabs">
+    <button class="mgmt-tab active" data-tab="process"><i class="fa-solid fa-microchip"></i> Manajemen Proses (CPU)</button>
+    <button class="mgmt-tab" data-tab="memory"><i class="fa-solid fa-memory"></i> Manajemen Memori (RAM)</button>
+    <button class="mgmt-tab" data-tab="file"><i class="fa-solid fa-folder-tree"></i> Manajemen Berkas</button>
+    <button class="mgmt-tab" data-tab="io"><i class="fa-solid fa-plug"></i> Perangkat I/O & Driver</button>
+  </div>
+  
+  <div class="mgmt-content">
+    <div class="mgmt-panel active" data-panel="process">
+      <div class="mgmt-left">
+        <h3>Manajemen Proses (CPU)</h3>
+        <div class="mgmt-sub">// Process Scheduling & Multitasking</div>
+        <p>OS membagi waktu CPU (time-sharing) di antara puluhan atau ratusan proses yang berjalan secara bersamaan. Setiap program "merasa" memonopoli CPU, padahal sebenarnya CPU berpindah-pindah antar proses dalam hitungan mikrodetik.</p>
+        <p><strong>Multitasking</strong> menciptakan ilusi paralelisme pada CPU single-core melalui penjadwalan cepat. <strong>Process State</strong> menggambarkan status setiap proses.</p>
+        <div class="mgmt-features">
+          <div class="feat-item"><i class="fa-solid fa-check"></i><span><strong>Ready:</strong> Proses siap dieksekusi, menunggu giliran CPU</span></div>
+          <div class="feat-item"><i class="fa-solid fa-check"></i><span><strong>Running:</strong> Sedang dieksekusi oleh CPU</span></div>
+          <div class="feat-item"><i class="fa-solid fa-check"></i><span><strong>Blocked:</strong> Menunggu I/O atau event</span></div>
+          <div class="feat-item"><i class="fa-solid fa-check"></i><span><strong>Time-Sharing:</strong> Quantum time ~10ms per proses</span></div>
+        </div>
+      </div>
+      <div class="proc-visual">
+        <div style="font-size:12px;color:var(--gold);margin-bottom:14px;font-weight:600">
+          <i class="fa-solid fa-diagram-project"></i> Process State Diagram
+        </div>
+        <div class="proc-states">
+          <div class="proc-state ready active" id="psReady">
+            <div class="state-icon"><i class="fa-solid fa-clock"></i></div>
+            <div class="state-name">READY</div>
+            <div class="state-desc">Antrian CPU</div>
+          </div>
+          <div class="proc-state running" id="psRunning">
+            <div class="state-icon"><i class="fa-solid fa-bolt"></i></div>
+            <div class="state-name">RUNNING</div>
+            <div class="state-desc">Dieksekusi</div>
+          </div>
+          <div class="proc-state blocked" id="psBlocked">
+            <div class="state-icon"><i class="fa-solid fa-pause"></i></div>
+            <div class="state-name">BLOCKED</div>
+            <div class="state-desc">Tunggu I/O</div>
+          </div>
+        </div>
+        <div class="proc-arrows">
+          <span>→ dispatch →</span>
+          <span>← preempt ←</span>
+        </div>
+        <div style="margin-top:14px;padding:10px;background:rgba(20,184,166,.05);border-radius:8px;font-size:11px;color:var(--text-muted);text-align:center">
+          <i class="fa-solid fa-circle-info" style="color:var(--teal-bright)"></i>
+          Pada CPU modern multi-core, beberapa proses dapat <strong style="color:var(--cream)">benar-benar paralel</strong> — bukan hanya ilusi.
+        </div>
+      </div>
+    </div>
+    
+    <div class="mgmt-panel" data-panel="memory">
+      <div class="mgmt-left">
+        <h3>Manajemen Memori (RAM)</h3>
+        <div class="mgmt-sub">// Memory Allocation & Virtual Memory</div>
+        <p>OS bertanggung jawab mengalokasikan ruang RAM untuk setiap proses dan menjaga agar tidak saling menginvasi. Ketika RAM mulai penuh, OS menggunakan teknik <strong>Virtual Memory</strong> — memindahkan data yang jarang dipakai ke hard disk (paging/swapping).</p>
+        <p>Tanpa manajemen memori, satu aplikasi yang rakus bisa membuat seluruh sistem lumpuh. OS memberi setiap proses <strong>address space</strong> virtual sendiri yang terisolasi.</p>
+        <div class="mgmt-features">
+          <div class="feat-item"><i class="fa-solid fa-check"></i><span><strong>Paging:</strong> Memori dibagi dalam block ukuran tetap (4 KB)</span></div>
+          <div class="feat-item"><i class="fa-solid fa-check"></i><span><strong>Swapping:</strong> Pindah page ke disk saat RAM penuh</span></div>
+          <div class="feat-item"><i class="fa-solid fa-check"></i><span><strong>Isolasi:</strong> Proses A tak bisa akses memori proses B</span></div>
+        </div>
+      </div>
+      <div class="mem-visual">
+        <div style="font-size:12px;color:var(--gold);margin-bottom:14px;font-weight:600">
+          <i class="fa-solid fa-chart-column"></i> Visualisasi Alokasi RAM (16 GB)
+        </div>
+        <div class="mem-bar">
+          <div class="mem-segment os">OS</div>
+          <div class="mem-segment app1">Browser</div>
+          <div class="mem-segment app2">Word</div>
+          <div class="mem-segment free">Free</div>
+        </div>
+        <div class="mem-legend">
+          <span><span class="dot" style="background:var(--gold)"></span> OS Kernel</span>
+          <span><span class="dot" style="background:var(--teal)"></span> Browser</span>
+          <span><span class="dot" style="background:#A78BFA"></span> Word</span>
+          <span><span class="dot" style="background:rgba(20,184,166,.2)"></span> Bebas</span>
+        </div>
+        <div class="vm-info">
+          <strong>Virtual Memory aktif:</strong> Saat RAM mendekati 90%, OS mulai swapping page ke SSD — terasa sebagai "lag" singkat.
+        </div>
+      </div>
+    </div>
+    
+    <div class="mgmt-panel" data-panel="file">
+      <div class="mgmt-left">
+        <h3>Manajemen Berkas (File System)</h3>
+        <div class="mgmt-sub">// File System & Directory Hierarchy</div>
+        <p>OS mengabstraksi data kompleks pada disk menjadi struktur yang manusiawi: <strong>file</strong> dan <strong>folder</strong>. Tanpa file system, sebuah hard disk hanyalah lautan blok biner tanpa makna.</p>
+        <p>Setiap berkas memiliki <strong>metadata</strong>: nama, ukuran, tanggal, dan <strong>permission</strong> (Read/Write/Execute). OS juga menjaga konsistensi melalui jurnal pada format modern.</p>
+        <div class="mgmt-features">
+          <div class="feat-item"><i class="fa-solid fa-check"></i><span><strong>Hierarki:</strong> Root → Folder → Subfolder → File</span></div>
+          <div class="feat-item"><i class="fa-solid fa-check"></i><span><strong>Permission:</strong> rwx untuk user/group/other</span></div>
+          <div class="feat-item"><i class="fa-solid fa-check"></i><span><strong>Path:</strong> /home/user/dokumen.txt</span></div>
+        </div>
+      </div>
+      <div class="file-tree">
+        <div style="font-size:12px;color:var(--gold);margin-bottom:14px;font-weight:600">
+          <i class="fa-solid fa-folder-tree"></i> Struktur Direktori (Unix-like)
+        </div>
+        <div class="tree-node">
+          <span class="icon folder"><i class="fa-solid fa-folder"></i></span>
+          <span class="name">/</span>
+          <span class="perm">drwxr-xr-x</span>
+        </div>
+        <div class="tree-children">
+          <div class="tree-node">
+            <span class="icon folder"><i class="fa-solid fa-folder"></i></span>
+            <span class="name">home</span>
+            <span class="perm">drwxr-xr-x</span>
+          </div>
+          <div class="tree-children">
+            <div class="tree-node">
+              <span class="icon folder"><i class="fa-solid fa-folder"></i></span>
+              <span class="name">siswa</span>
+              <span class="perm">drwxr-x---</span>
+            </div>
+            <div class="tree-children">
+              <div class="tree-node">
+                <span class="icon"><i class="fa-solid fa-file-lines"></i></span>
+                <span class="name">tugas_informatika.docx</span>
+                <span class="perm">-rw-r--r--</span>
+              </div>
+              <div class="tree-node">
+                <span class="icon"><i class="fa-solid fa-file-code"></i></span>
+                <span class="name">script.py</span>
+                <span class="perm">-rwxr-xr-x</span>
+              </div>
+            </div>
+          </div>
+          <div class="tree-node">
+            <span class="icon folder"><i class="fa-solid fa-folder"></i></span>
+            <span class="name">etc</span>
+            <span class="perm">drwxr-xr-x</span>
+          </div>
+        </div>
+        <div class="fs-formats">
+          <span class="fs-format">NTFS</span>
+          <span class="fs-format">FAT32</span>
+          <span class="fs-format">EXT4</span>
+          <span class="fs-format">exFAT</span>
+          <span class="fs-format">APFS</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="mgmt-panel" data-panel="io">
+      <div class="mgmt-left">
+        <h3>Manajemen Perangkat I/O & Driver</h3>
+        <div class="mgmt-sub">// Device Driver & Interrupt Handling</div>
+        <p>Ribuan merek printer, mouse, keyboard, kamera — semuanya berbicara bahasa yang berbeda. OS tidak mungkin mengenali semuanya. Solusinya: <strong>Device Driver</strong> — program kecil yang menjadi penerjemah antara OS dan perangkat tertentu.</p>
+        <p>Setiap perangkat I/O berkomunikasi via <strong>Interrupt Request (IRQ)</strong> — sinyal prioritas yang meminta perhatian CPU segera.</p>
+        <div class="mgmt-features">
+          <div class="feat-item"><i class="fa-solid fa-check"></i><span><strong>Driver:</strong> Software spesifik per merek/tipe HW</span></div>
+          <div class="feat-item"><i class="fa-solid fa-check"></i><span><strong>IRQ:</strong> Sinyal interrupt dari HW ke CPU</span></div>
+          <div class="feat-item"><i class="fa-solid fa-check"></i><span><strong>Buffer:</strong> Penampung data sementara I/O</span></div>
+          <div class="feat-item"><i class="fa-solid fa-check"></i><span><strong>Hot-plug:</strong> USB dapat dicolot tanpa restart</span></div>
+        </div>
+      </div>
+      <div class="io-flow">
+        <div style="font-size:12px;color:var(--gold);margin-bottom:14px;font-weight:600">
+          <i class="fa-solid fa-route"></i> Alur Komunikasi Perangkat I/O
+        </div>
+        <div class="io-step">
+          <div class="num">1</div>
+          <div class="text">Aplikasi meminta cetak via <strong>System Call</strong> <code style="color:var(--teal-bright);font-family:'JetBrains Mono',monospace">print()</code></div>
+        </div>
+        <div class="io-step">
+          <div class="num">2</div>
+          <div class="text">Kernel OS menerima & meneruskan ke <strong>printer driver</strong></div>
+        </div>
+        <div class="io-step">
+          <div class="num">3</div>
+          <div class="text">Driver menerjemahkan instruksi ke <strong>bahasa printer</strong></div>
+        </div>
+        <div class="io-step">
+          <div class="num">4</div>
+          <div class="text">Printer mengeksekusi & kirim <strong>IRQ</strong> "selesai"</div>
+        </div>
+        <div class="io-step">
+          <div class="num">5</div>
+          <div class="text">OS memberi tahu aplikasi: <strong>"cetak selesai"</strong></div>
+        </div>
+        <div class="irq-badge"><i class="fa-solid fa-bolt"></i> IRQ = Interrupt Request</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 9: GUI -->
+<section class="slide" data-slide="9">
+  <div class="section-tag"><span class="dot"></span>Bagian 4 • Antarmuka Pengguna</div>
+  <h2 class="section-title display">Tiga Wajah <span class="accent">Antarmuka Komputer</span></h2>
+  <p class="section-desc">Dari layar berwarna-warni hingga bisikan suara — antarmuka terus berevolusi mengikuti cara manusia berkomunikasi secara natural.</p>
+  
+  <div class="ui-grid">
+    <div class="ui-card gui">
+      <div class="ui-card-head">
+        <div class="ui-icon"><i class="fa-solid fa-window-restore"></i></div>
+        <div>
+          <h3>GUI</h3>
+          <div class="ui-full">Graphical User Interface</div>
+        </div>
+      </div>
+      
+      <div class="gui-mock">
+        <div class="gui-titlebar">
+          <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+          <span class="title">File Explorer</span>
+        </div>
+        <div class="gui-content">
+          <div class="gui-icon"><div class="ic"><i class="fa-solid fa-folder"></i></div><span class="lbl">Dokumen</span></div>
+          <div class="gui-icon"><div class="ic"><i class="fa-solid fa-image"></i></div><span class="lbl">Gambar</span></div>
+          <div class="gui-icon"><div class="ic"><i class="fa-solid fa-music"></i></div><span class="lbl">Musik</span></div>
+          <div class="gui-icon"><div class="ic"><i class="fa-solid fa-trash"></i></div><span class="lbl">Sampah</span></div>
+        </div>
+      </div>
+      
+      <p style="font-size:12px;color:var(--text-muted);line-height:1.6;margin-bottom:10px">
+        Antarmuka berbasis <strong style="color:var(--cream)">visual</strong> menggunakan model <strong style="color:var(--teal-bright)">WIMP</strong> (Windows, Icons, Menus, Pointer).
+      </p>
+      
+      <div class="ui-features">
+        <div class="ui-feat"><i class="fa-solid fa-check"></i><span><strong>User-Friendly</strong> — intuitif untuk pemula</span></div>
+        <div class="ui-feat"><i class="fa-solid fa-check"></i><span><strong>Visual feedback</strong> — klik, drag, hover</span></div>
+        <div class="ui-feat"><i class="fa-solid fa-check"></i><span><strong>Konsumsi sumber daya tinggi</strong></span></div>
+        <div class="ui-feat"><i class="fa-solid fa-check"></i><span><strong>Belajar cepat</strong>, eksekusi lambat</span></div>
+      </div>
+    </div>
+    
+    <div class="ui-card cli">
+      <div class="ui-card-head">
+        <div class="ui-icon"><i class="fa-solid fa-terminal"></i></div>
+        <div>
+          <h3>CLI</h3>
+          <div class="ui-full">Command Line Interface</div>
+        </div>
+      </div>
+      
+      <div class="cli-mock">
+        <div class="cli-line"><span class="prompt">user@linux:~$</span> <span class="cmd">mkdir tugas</span></div>
+        <div class="cli-line"><span class="prompt">user@linux:~$</span> <span class="cmd">cd tugas</span></div>
+        <div class="cli-line"><span class="prompt">user@linux:~/tugas$</span> <span class="cmd">ls -la</span></div>
+        <div class="cli-line"><span class="out">total 8</span></div>
+        <div class="cli-line"><span class="out">drwxr-xr-x  2 user user 4096</span></div>
+        <div class="cli-line"><span class="prompt">user@linux:~/tugas$</span> <span class="cmd">_</span></div>
+      </div>
+      
+      <p style="font-size:12px;color:var(--text-muted);line-height:1.6;margin-bottom:10px">
+        Antarmuka berbasis <strong style="color:var(--cream)">baris teks</strong>. Pengguna mengetik perintah secara presisi tanpa visual.
+      </p>
+      
+      <div class="ui-features">
+        <div class="ui-feat"><i class="fa-solid fa-check"></i><span><strong>Eksekusi cepat</strong> & efisien</span></div>
+        <div class="ui-feat"><i class="fa-solid fa-check"></i><span><strong>Memori minimal</strong> — cocok server</span></div>
+        <div class="ui-feat"><i class="fa-solid fa-check"></i><span><strong>Batch script</strong> untuk otomasi</span></div>
+        <div class="ui-feat"><i class="fa-solid fa-check"></i><span><strong>Curam</strong> untuk pemula</span></div>
+      </div>
+    </div>
+    
+    <div class="ui-card nui">
+      <div class="ui-card-head">
+        <div class="ui-icon"><i class="fa-solid fa-microphone-lines"></i></div>
+        <div>
+          <h3>NUI / VUI</h3>
+          <div class="ui-full">Natural / Voice User Interface</div>
+        </div>
+      </div>
+      
+      <div class="nui-mock">
+        <div style="font-size:11px;color:#A78BFA;text-align:center">
+          <i class="fa-solid fa-microphone"></i> "Hai Assistant, buka file tugas"
+        </div>
+        <div class="nui-wave">
+          <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+          <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+          <div class="bar"></div>
+        </div>
+        <div class="nui-text">Mendengarkan... memproses...</div>
+      </div>
+      
+      <p style="font-size:12px;color:var(--text-muted);line-height:1.6;margin-bottom:10px">
+        Antarmuka <strong style="color:var(--cream)">natural</strong>: sentuhan, gesture, suara, hingga penglihatan komputer.
+      </p>
+      
+      <div class="ui-features">
+        <div class="ui-feat"><i class="fa-solid fa-check"></i><span><strong>Touchscreen gesture</strong> — pinch, swipe</span></div>
+        <div class="ui-feat"><i class="fa-solid fa-check"></i><span><strong>Voice Assistant</strong> — Siri, Google</span></div>
+        <div class="ui-feat"><i class="fa-solid fa-check"></i><span><strong>Computer Vision</strong> — Face ID</span></div>
+        <div class="ui-feat"><i class="fa-solid fa-check"></i><span><strong>Paling manusiawi</strong>, butuh AI</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 10: GUI VS CLI HEAD TO HEAD -->
+<section class="slide" data-slide="10">
+  <div class="section-tag"><span class="dot"></span>Bagian 4 • Head-to-Head Praktikum</div>
+  <h2 class="section-title display">GUI vs CLI: <span class="accent">Tugas yang Sama, Cara Berbeda</span></h2>
+  <p class="section-desc">Bayangkan Anda harus membuat 100 folder, masing-masing bernama "tugas01" hingga "tugas100". Mana yang lebih cepat: klik kanan 100 kali, atau satu baris perintah?</p>
+  
+  <div class="compare-table">
+    <div class="compare-row head">
+      <div class="compare-cell head">Aspek</div>
+      <div class="compare-cell head gui-h"><i class="fa-solid fa-window-restore"></i> GUI (Klik)</div>
+      <div class="compare-cell head cli-h"><i class="fa-solid fa-terminal"></i> CLI (Ketik)</div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-cell"><span class="label">Membuat Folder</span></div>
+      <div class="compare-cell">Klik kanan → New Folder → ketik nama → Enter</div>
+      <div class="compare-cell"><code>mkdir tugas</code></div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-cell"><span class="label">Pindah Direktori</span></div>
+      <div class="compare-cell">Klik ganda pada folder di File Explorer</div>
+      <div class="compare-cell"><code>cd tugas</code></div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-cell"><span class="label">Lihat Isi</span></div>
+      <div class="compare-cell">Buka folder → lihat daftar file</div>
+      <div class="compare-cell"><code>ls -la</code> atau <code>dir</code></div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-cell"><span class="label">Hapus File</span></div>
+      <div class="compare-cell">Klik kanan file → Delete → konfirmasi</div>
+      <div class="compare-cell"><code>rm file.txt</code></div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-cell"><span class="label">Salin File</span></div>
+      <div class="compare-cell">Ctrl+C → pindah folder → Ctrl+V</div>
+      <div class="compare-cell"><code>cp file.txt backup/</code></div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-cell"><span class="label">Buat 100 Folder</span></div>
+      <div class="compare-cell">~15 menit (klik 100 kali)</div>
+      <div class="compare-cell"><code>mkdir tugas{01..100}</code> (1 detik)</div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-cell"><span class="label">Server Cloud</span></div>
+      <div class="compare-cell">❌ Tidak tersedia (headless server)</div>
+      <div class="compare-cell">✅ Mutlak dibutuhkan via SSH</div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 11: ALUR END TO END -->
+<section class="slide" data-slide="11">
+  <div class="section-tag"><span class="dot"></span>Bagian 5 • How It Works Behind the Scene</div>
+  <h2 class="section-title display">Alur End-to-End: <span class="accent">Membuka File & Mencetak</span></h2>
+  <p class="section-desc">Apa yang terjadi di balik layar saat Anda mengklik file lalu mencetaknya? Empat tahap mekansime yang terjadi dalam hitungan milidetik.</p>
+  
+  <div class="flow-container">
+    <div class="flow-steps">
+      <div class="flow-step s1 active" data-flow="1">
+        <div class="step-num">1</div>
+        <i class="fa-solid fa-hand-pointer step-icon"></i>
+        <h4>Input Brainware</h4>
+        <p>Pengguna melakukan klik atau mengetik perintah</p>
+      </div>
+      <div class="flow-step s2" data-flow="2">
+        <div class="step-num">2</div>
+        <i class="fa-solid fa-window-restore step-icon"></i>
+        <h4>Antarmuka (Shell)</h4>
+        <p>Menangkap sinyal & mengirim System Call</p>
+      </div>
+      <div class="flow-step s3" data-flow="3">
+        <div class="step-num">3</div>
+        <i class="fa-solid fa-microchip step-icon"></i>
+        <h4>Kernel OS</h4>
+        <p>Alokasi CPU, validasi memori, panggil driver</p>
+      </div>
+      <div class="flow-step s4" data-flow="4">
+        <div class="step-num">4</div>
+        <i class="fa-solid fa-server step-icon"></i>
+        <h4>Hardware Eksekusi</h4>
+        <p>Eksekusi & umpan balik output</p>
+      </div>
+    </div>
+    
+    <div class="flow-detail" id="flowDetail">
+      <div class="flow-detail-icon"><i class="fa-solid fa-hand-pointer"></i></div>
+      <div class="flow-detail-content">
+        <h4>Tahap 1 — Input dari Brainware</h4>
+        <p>Pengguna mengklik dua kali ikon file <code style="font-family:'JetBrains Mono',monospace;color:var(--teal-bright)">tugas.docx</code> pada GUI, atau mengetik perintah di terminal. Aksi fisik ini dikonversi menjadi sinyal listrik oleh mouse/keyboard.</p>
+        <div class="code">// User action → electrical signal → USB/PS2 → IRQ</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 12: CASE STUDY 1 -->
+<section class="slide" data-slide="12">
+  <div class="section-tag"><span class="dot"></span>Bagian 6 • Studi Kasus & PBL (Mindful)</div>
+  <h2 class="section-title display">Troubleshooting: <span class="accent">Saat Sistem "Bicara"</span></h2>
+  <p class="section-desc">Dua skenario nyata yang menguji penalaran kritis tentang bagaimana OS mengelola krisis sumber daya dan komunikasi perangkat.</p>
+  
+  <div class="case-container">
+    <div class="case-card">
+      <div class="case-header">
+        <div class="case-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+        <div>
+          <div class="case-tag">Kasus #1</div>
+          <h3>Not Responding & Out of Memory</h3>
+        </div>
+      </div>
+      
+      <div class="case-scenario">
+        "Saat mengerjakan tugas, tiba-tiba Word membeku, layar putih, dan muncul label '(Not Responding)'. Mouse masih gerak tapi klik tidak berfungsi. RAM terpakai 96%."
+      </div>
+      
+      <div class="case-analysis">
+        <h4><i class="fa-solid fa-magnifying-glass"></i> Analisis Penyebab</h4>
+        <div class="case-steps">
+          <div class="case-step">
+            <div class="step-num">1</div>
+            <div>Aplikasi Word <strong>rakus memori</strong> — terus meminta alokasi RAM dari OS</div>
+          </div>
+          <div class="case-step">
+            <div class="step-num">2</div>
+            <div>OS mendeteksi RAM hampir <strong>habis (96%)</strong> → mulai <span class="keyword">swapping</span> ke disk</div>
+          </div>
+          <div class="case-step">
+            <div class="step-num">3</div>
+            <div>Swapping lambat → Word masuk status <span class="keyword">Blocked</span> menunggu I/O</div>
+          </div>
+          <div class="case-step">
+            <div class="step-num">4</div>
+            <div>UI thread Word tidak merespon → OS label <strong>"Not Responding"</strong></div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="case-solution">
+        <strong><i class="fa-solid fa-wrench"></i> Solusi OS:</strong> Task Manager (Windows) / <code style="font-family:'JetBrains Mono',monospace">kill -9</code> (Linux) memungkinkan pengirim sinyal <strong>SIGTERM/SIGKILL</strong> ke kernel. Kernel menghentikan proses paksa, melepaskan RAM, dan menyelamatkan sistem dari <strong>total crash</strong>.
+      </div>
+    </div>
+    
+    <div class="case-card">
+      <div class="case-header">
+        <div class="case-icon"><i class="fa-solid fa-plug-circle-xmark"></i></div>
+        <div>
+          <div class="case-tag">Kasus #2</div>
+          <h3>Device Not Recognized</h3>
+        </div>
+      </div>
+      
+      <div class="case-scenario">
+        "USB baru dibeli, dicolokkan ke laptop. Muncul notifikasi 'USB Device Not Recognized'. Printer baru juga tidak bisa mencetak padahal sudah diinstal aplikasinya."
+      </div>
+      
+      <div class="case-analysis">
+        <h4><i class="fa-solid fa-magnifying-glass"></i> Analisis Penyebab</h4>
+        <div class="case-steps">
+          <div class="case-step">
+            <div class="step-num">1</div>
+            <div>Hardware mengirim <strong>IRQ</strong> ke OS: "ada perangkat baru!"</div>
+          </div>
+          <div class="case-step">
+            <div class="step-num">2</div>
+            <div>OS memeriksa <strong>tabel driver terinstal</strong> — tidak menemukan yang cocok</div>
+          </div>
+          <div class="case-step">
+            <div class="step-num">3</div>
+            <div>OS mencoba <strong>generic driver</strong> — gagal karena protokol khusus</div>
+          </div>
+          <div class="case-step">
+            <div class="step-num">4</div>
+            <div>Kernel kembalikan pesan error ke UI: <span class="keyword">"Not Recognized"</span></div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="case-solution">
+        <strong><i class="fa-solid fa-wrench"></i> Solusi:</strong> Instal <strong>driver spesifik</strong> dari manufacturer (Canon, HP, Epson). Driver adalah "kamus" yang membuat OS mengerti bahasa hardware. Setelah terinstal, OS dapat menerjemahkan System Call menjadi instruksi yang dipahami perangkat.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 13: INTERACTIVE QUIZ -->
+<section class="slide" data-slide="13">
+  <div class="section-tag"><span class="dot"></span>Bagian 7 • Kuis Interaktif (Joyful)</div>
+  <h2 class="section-title display">Cek Pemahaman: <span class="accent">Tebak Konsep</span></h2>
+  <p class="section-desc">Empat soal studi kasus untuk menguji pemahamanmu tentang peran Kernel, pemilihan antarmuka, dan analisis alur instruksi komputer.</p>
+  
+  <div class="quiz-container">
+    <div class="quiz-header">
+      <div class="quiz-progress">
+        <span style="font-size:12px;color:var(--text-muted)">Soal</span>
+        <div class="quiz-dots" id="quizDots"></div>
+      </div>
+      <div class="quiz-score">Skor: <span class="score-val" id="quizScore">0</span>/4</div>
+    </div>
+    
+    <div id="quizContent">
+      <div class="quiz-question">
+        <span class="q-num">Q1.</span><span id="quizQ">Manakah peran utama Kernel di dalam sistem operasi?</span>
+      </div>
+      <div class="quiz-options" id="quizOpts"></div>
+    </div>
+    
+    <div class="quiz-feedback" id="quizFeedback"></div>
+    
+    <div class="quiz-nav">
+      <button class="quiz-btn" id="quizPrev" disabled><i class="fa-solid fa-chevron-left"></i> Sebelumnya</button>
+      <button class="quiz-btn primary" id="quizNext">Selanjutnya <i class="fa-solid fa-chevron-right"></i></button>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 14: REFLECTION -->
+<section class="slide" data-slide="14">
+  <div class="section-tag"><span class="dot"></span>Bagian 8 • Refleksi Mindful (Meaningful)</div>
+  <h2 class="section-title display">Refleksi Berkesadaran: <span class="accent">Keteraturan yang Tak Terlihat</span></h2>
+  <p class="section-desc">Sa'atnya merenung. Di balik setiap sentuhan layar, jutaan baris kode bekerja tanpa henti — sebuah keteraturan yang mengingatkan kita pada Yang Maha Menata.</p>
+  
+  <div class="reflection-grid">
+    <div class="reflect-card">
+      <div class="reflect-icon"><i class="fa-solid fa-brain"></i></div>
+      <h3>Merenungkan Keteraturan</h3>
+      <p>Saat kita menyentuh layar smartphone, jutaan proses berjalan serentak: kernel menjadwal CPU, manajer memori membagi RAM, driver menyala, file system membaca, UI merender — semua dalam <strong>kurang dari 100 milidetik</strong>.</p>
+      <p>Tidak ada satu pun yang tertukar. Tidak ada tabrakan. Ini adalah <strong>keteraturan</strong> hasil karya akal manusia yang dianugerahkan Allah SWT.</p>
+      <div class="reflect-quote">"Sungguh, dalam penciptaan langit dan bumi serta pergantian malam dan siang, terdapat tanda-tanda bagi orang yang berakal." — QS. Ali Imran: 190</div>
+    </div>
+    
+    <div class="reflect-card">
+      <div class="reflect-icon"><i class="fa-solid fa-heart"></i></div>
+      <h3>Syukur atas Akal</h3>
+      <p>Kemampuan merancang sistem operasi yang begitu kompleks adalah <strong>karunia</strong> Allah kepada manusia. Kita diajak bersyukur — bukan sombong — atas kemajuan teknologi.</p>
+      <p>Teknologi yang lahir dari niat baik akan menjadi <strong>jembatan manfaat</strong>. Teknologi yang lahir dari kesombongan akan menjadi pisau bumerang.</p>
+      
+      <div class="stats-reflect">
+        <div class="stat-reflect">
+          <span class="label">Baris kode Linux Kernel</span>
+          <span class="val">28+ Juta</span>
+        </div>
+        <div class="stat-reflect">
+          <span class="label">Proses aktif OS modern</span>
+          <span class="val">200-500</span>
+        </div>
+        <div class="stat-reflect">
+          <span class="label">Context switch per detik</span>
+          <span class="val">10.000×</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 15: CLOSING -->
+<section class="slide" data-slide="15">
+  <div class="closing">
+    <div class="closing-arabic arabic">الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ</div>
+    <div class="closing-ornament"></div>
+    
+    <h2 class="closing-title display">Segala Puji Bagi Allah</h2>
+    <p class="closing-text">
+      Kita telah memahami bagaimana <strong>antarmuka</strong> dan <strong>sistem operasi</strong> bekerja sebagai jembatan antara manusia dan mesin — sebuah perantara yang adil, presisi, dan bebas distorsi.
+      <br><br>
+      Semoga ilmu yang kita pelajari hari ini menjadi <strong>amanah</strong> yang dimanfaatkan untuk kebaikan, bukan untuk kerusakan. Semoga akal yang Allah karuniakan senantiasa kita gunakan dalam ketaatan kepada-Nya.
+    </p>
+    
+    <div class="closing-dua">
+      <div class="closing-dua-arabic arabic">
+        رَبِّ زِدْنِي عِلْمًا وَارْزُقْنِي فَهْمًا
+      </div>
+      <div class="closing-dua-trans">
+        "Ya Tuhanku, tambahkanlah kepadaku ilmu dan karuniakanlah aku pemahaman."
+      </div>
+    </div>
+    
+    <div style="margin-top:36px;display:flex;gap:30px;align-items:center;justify-content:center;flex-wrap:wrap">
+      <div style="display:flex;align-items:center;gap:10px;color:var(--text-muted);font-size:13px">
+        <i class="fa-solid fa-school" style="color:var(--teal)"></i>
+        SMA Progresif Bumi Shalawat Sidoarjo
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;color:var(--text-muted);font-size:13px">
+        <i class="fa-solid fa-book" style="color:var(--gold)"></i>
+        Informatika Kelas X • Pertemuan 2
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 16: BRIDGE TO NEXT SESSION -->
+<section class="slide" data-slide="16">
+  <div class="section-tag"><span class="dot"></span>Jembatan Pertemuan Selanjutnya</div>
+  <h2 class="section-title display">Selanjutnya: <span class="accent">Arsitektur Von Neumann</span></h2>
+  <p class="section-desc">Pada pertemuan 3, kita akan menyelami lebih dalam — bagaimana CPU memproses instruksi biner tingkat rendah melalui siklus Fetch-Decode-Execute.</p>
+  
+  <div class="bridge-grid">
+    <div class="bridge-card current">
+      <h3>Hari Ini — Selesai ✓</h3>
+      <div class="bridge-sub">// Pertemuan 2: IMK & Sistem Operasi</div>
+      <p>Kita telah memahami lapisan-lapisan interaksi komputer, fungsi OS, jenis antarmuka, dan alur end-to-to-end.</p>
+      <div class="bridge-topics">
+        <div class="bridge-topic"><i class="fa-solid fa-check-circle"></i><span class="num">01</span> Hakikat & posisi sistem operasi</div>
+        <div class="bridge-topic"><i class="fa-solid fa-check-circle"></i><span class="num">02</span> 4 fungsi manajemen OS</div>
+        <div class="bridge-topic"><i class="fa-solid fa-check-circle"></i><span class="num">03</span> GUI, CLI, dan NUI/VUI</div>
+        <div class="bridge-topic"><i class="fa-solid fa-check-circle"></i><span class="num">04</span> Kernel, System Call & Driver</div>
+        <div class="bridge-topic"><i class="fa-solid fa-check-circle"></i><span class="num">05</span> Alur interaksi end-to-end</div>
+      </div>
+    </div>
+    
+    <div class="bridge-card next">
+      <h3>Pertemuan 3 — Akan Datang</h3>
+      <div class="bridge-sub">// Arsitektur Von Neumann</div>
+      <p>Kita akan menyelam lebih dalam ke lapisan hardware — bagaimana CPU sebenarnya memproses instruksi biner tingkat rendah melalui siklus <strong style="color:var(--cream)">Fetch → Decode → Execute → Store</strong>.</p>
+      
+      <div class="bridge-topics">
+        <div class="bridge-topic"><i class="fa-solid fa-circle-arrow-right"></i><span class="num">01</span> Arsitektur Von Neumann & Harvard</div>
+        <div class="bridge-topic"><i class="fa-solid fa-circle-arrow-right"></i><span class="num">02</span> Komponen CPU: ALU, CU, Register</div>
+        <div class="bridge-topic"><i class="fa-solid fa-circle-arrow-right"></i><span class="num">03</span> Siklus instruksi (Fetch-Decode-Execute)</div>
+        <div class="bridge-topic"><i class="fa-solid fa-circle-arrow-right"></i><span class="num">04</span> Bahasa assembly & instruksi biner</div>
+        <div class="bridge-topic"><i class="fa-solid fa-circle-arrow-right"></i><span class="num">05</span> Bus sistem: data, address, control</div>
+      </div>
+      
+      <div style="margin-top:18px;padding:14px;background:rgba(201,169,97,.08);border-left:3px solid var(--gold);border-radius:8px;font-size:12px;color:var(--text-muted);line-height:1.6">
+        <strong style="color:var(--gold)"><i class="fa-solid fa-lightbulb"></i> Persiapan:</strong> Pelajari kembali konsep System Call & Kernel hari ini — karena di pertemuan 3 kita akan melihat bagaimana System Call diterjemahkan menjadi instruksi mesin yang dieksekusi CPU.
+      </div>
+    </div>
+  </div>
+  
+  <div style="margin-top:30px;text-align:center;padding:24px;background:linear-gradient(135deg,rgba(20,184,166,.05),rgba(201,169,97,.05));border:1px solid var(--navy-light);border-radius:16px">
+    <div style="font-size:13px;color:var(--text-muted);margin-bottom:8px">Quote Penutup Pertemuan</div>
+    <p style="font-size:18px;color:var(--cream);font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;line-height:1.6">
+      "Barangsiapa menempuh jalan untuk menuntut ilmu, niscaya Allah memudahkan baginya jalan menuju surga."
+    </p>
+    <div style="font-size:11px;color:var(--gold);margin-top:8px;letter-spacing:1px">— HR. Muslim</div>
+  </div>
+</section>
+
+</div>
+
+<script>
+// ============== PARTICLES ==============
+const particlesContainer = document.getElementById('particles');
+for(let i=0; i<30; i++){
+  const p = document.createElement('div');
+  p.className = 'particle';
+  p.style.left = Math.random()*100 + '%';
+  p.style.animationDuration = (Math.random()*20+15) + 's';
+  p.style.animationDelay = Math.random()*15 + 's';
+  p.style.width = (Math.random()*3+1) + 'px';
+  p.style.height = p.style.width;
+  p.style.background = Math.random() > 0.5 ? 'var(--teal-bright)' : 'var(--gold)';
+  particlesContainer.appendChild(p);
+}
+
+// ============== SLIDE NAVIGATION ==============
+const slides = document.querySelectorAll('.slide');
+const totalSlides = slides.length;
+let currentSlide = 0;
+
+document.getElementById('totalSlides').textContent = String(totalSlides).padStart(2,'0');
+
+// Create nav dots
+const navDots = document.getElementById('navDots');
+const slideLabels = [
+  'Cover','Islamic Value','Peta Konsep','Penerapan','Game Zone',
+  'Hakikat OS','Struktur Lapisan','4 Fungsi OS','Jenis UI','GUI vs CLI',
+  'Alur End-to-End','Studi Kasus','Kuis Interaktif','Refleksi','Penutup','Jembatan'
+];
+slides.forEach((s,i)=>{
+  const dot = document.createElement('div');
+  dot.className = 'nav-dot' + (i===0?' active':'');
+  dot.setAttribute('data-label', slideLabels[i] || ('Slide '+(i+1)));
+  dot.setAttribute('data-idx', i);
+  dot.addEventListener('click', ()=> goToSlide(i));
+  navDots.appendChild(dot);
+});
+
+function goToSlide(idx){
+  if(idx < 0 || idx >= totalSlides) return;
+  slides[currentSlide].classList.remove('active');
+  slides[idx].classList.add('active');
+  currentSlide = idx;
+  
+  // Update nav dots
+  document.querySelectorAll('.nav-dot').forEach((d,i)=>{
+    d.classList.toggle('active', i===idx);
+  });
+  
+  // Update counter
+  document.getElementById('curSlide').textContent = String(idx+1).padStart(2,'0');
+  
+  // Update progress bar
+  const progress = ((idx+1)/totalSlides)*100;
+  document.getElementById('progress').style.width = progress + '%';
+  
+  // Update arrows
+  document.getElementById('prevBtn').disabled = idx===0;
+  document.getElementById('nextBtn').disabled = idx===totalSlides-1;
+  
+  // Trigger slide-specific animations
+  triggerSlideAnimation(idx);
+  
+  // Scroll to top
+  slides[idx].scrollTop = 0;
+}
+
+document.getElementById('prevBtn').addEventListener('click', ()=> goToSlide(currentSlide-1));
+document.getElementById('nextBtn').addEventListener('click', ()=> goToSlide(currentSlide+1));
+
+// Keyboard navigation
+document.addEventListener('keydown', (e)=>{
+  if(e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+    e.preventDefault();
+    goToSlide(currentSlide+1);
+  }
+  else if(e.key === 'ArrowLeft' || e.key === 'PageUp') {
+    e.preventDefault();
+    goToSlide(currentSlide-1);
+  }
+  else if(e.key === 'Home') goToSlide(0);
+  else if(e.key === 'End') goToSlide(totalSlides-1);
+});
+
+// Touch/swipe support
+let touchStartX = 0, touchEndX = 0;
+document.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; });
+document.addEventListener('touchend', e => {
+  touchEndX = e.changedTouches[0].screenX;
+  const diff = touchStartX - touchEndX;
+  if(Math.abs(diff) > 50){
+    if(diff > 0) goToSlide(currentSlide+1);
+    else goToSlide(currentSlide-1);
+  }
+});
+
+// ============== SLIDE-SPECIFIC ANIMATIONS ==============
+function triggerSlideAnimation(idx){
+  const slide = slides[idx];
+  const dataSlide = slide.getAttribute('data-slide');
+  
+  // Animate process states
+  if(dataSlide === '8'){
+    animateProcessStates();
+  }
+}
+
+let processStateInterval = null;
+function animateProcessStates(){
+  // Bug fix: previously a new interval was started every time this ran
+  // (on every visit to slide 8 AND every click on the "Proses" tab),
+  // without ever clearing the old one. Multiple intervals stacked up and
+  // fought over the same elements, causing flicker and a growing memory leak.
+  // Now we always clear any existing interval first, so only one runs at a time.
+  if(processStateInterval) clearInterval(processStateInterval);
+  const states = ['psReady','psRunning','psBlocked'];
+  let i = 0;
+  processStateInterval = setInterval(()=>{
+    if(!slides[7].classList.contains('active')){
+      clearInterval(processStateInterval);
+      processStateInterval = null;
+      return;
+    }
+    states.forEach(id => document.getElementById(id).classList.remove('active'));
+    document.getElementById(states[i]).classList.add('active');
+    i = (i+1) % 3;
+  }, 1500);
+}
+
+// ============== MIND MAP INTERACTION ==============
+const mmDetails = {
+  n1: { title:'Brainware — Manusia Pengguna', desc:'Pengguna manusia yang memberi instruksi melalui pikiran, keinginan, dan aksi fisik (klik, ketik, sentuh, suara). Tanpa brainware, sistem komputer tidak memiliki tujuan.' },
+  n2: { title:'User Interface — Antarmuka', desc:'Lapisan yang dilihat dan disentuh pengguna: tombol, ikon, jendela, terminal. Menerjemahkan intent manusia menjadi sinyal terstruktur yang dapat diproses sistem.' },
+  n3: { title:'Application Layer — Aplikasi', desc:'Program aplikasi (Word, Browser, Game, IDE) yang menerima perintah dari UI dan meneruskannya ke OS melalui System Call. Tidak boleh akses hardware langsung.' },
+  n4: { title:'Operating System (Kernel)', desc:'Jantung sistem: Kernel mengalokasikan CPU, RAM, dan validasi perizinan. Menerima System Call dari aplikasi dan menjadwalkan eksekusi pada hardware.' },
+  n5: { title:'Device Driver — Penerjemah HW', desc:'Perangkat lunak khusus yang menerjemahkan perintah OS menjadi instruksi spesifik untuk merek/tipe hardware tertentu. Tanpa driver, hardware tak dikenal.' },
+  n6: { title:'Hardware — Sirkuit Fisik', desc:'Komponen fisik: CPU, RAM, SSD, GPU, Printer, Monitor. Hanya memahami sinyal listrik biner 0 dan 1 — sama sekali tidak mengenal bahasa manusia.' }
+};
+
+document.querySelectorAll('.mm-node').forEach(node => {
+  node.addEventListener('click', ()=>{
+    const cls = node.classList;
+    let key = '';
+    ['n1','n2','n3','n4','n5','n6'].forEach(k => { if(cls.contains(k)) key = k; });
+    const info = mmDetails[key];
+    if(info){
+      document.getElementById('mmDetail').innerHTML = 
+        `<i class="fa-solid fa-circle-info" style="color:var(--gold)"></i>
+         <div><strong style="color:var(--cream)">${info.title}</strong><br>
+         <span style="color:var(--text-muted)">${info.desc}</span></div>`;
+    }
+  });
+});
+
+// ============== GAME: COMMAND SIMULATION ==============
+const gameResponses = {
+  buka: {
+    text: '> ERROR: File mana? Path mana? Ekstensi apa?\n> "buka" bukan perintah valid.\n> Butuh: open("/home/user/file.txt")',
+    lesson: 'Komputer butuh path & parameter presisi — bukan sekadar kata "buka".'
+  },
+  hapus: {
+    text: '> ERROR: "yang ini" = ?\n> Tidak ada referensi objek.\n> Hapus file/folder/teks/baris mana?',
+    lesson: 'Tanpa target spesifik, perintah "hapus" berbahaya dan ambigu.'
+  },
+  cetak: {
+    text: '> ERROR: Dokumen mana? Printer mana?\n> Tidak ada parameter print_job.\n> Butuh: print(file, printer_id, copies)',
+    lesson: 'Perintah cetak butuh ID dokumen, ID printer, dan jumlah salinan.'
+  },
+  matikan: {
+    text: '> ERROR: Lampu mana? Lampu ruangan? Lampu keyboard?\n> Saya tidak terhubung ke lampu.\n> Tidak ada device "lampu" terdaftar.',
+    lesson: 'Komputer hanya mengenal perangkat yang terdaftar di driver-nya.'
+  }
+};
+
+document.querySelectorAll('.cmd-btn').forEach(btn => {
+  btn.addEventListener('click', ()=>{
+    const cmd = btn.getAttribute('data-cmd');
+    const resp = gameResponses[cmd];
+    const cpuResp = document.getElementById('cpuResponse');
+    cpuResp.innerHTML = `<span style="color:var(--danger)">${resp.text}</span>`;
+    
+    // Show lesson
+    const lesson = document.querySelector('.game-lesson strong');
+    const lessonParent = lesson.parentElement;
+    lessonParent.innerHTML = `<strong>Pelajaran dari "${btn.textContent.trim()}":</strong> ${resp.lesson} Inilah fungsi utama <strong>User Interface</strong> dan <strong>System Call</strong> di dalam OS.`;
+  });
+});
+
+// ============== OS MANAGEMENT TABS ==============
+document.querySelectorAll('.mgmt-tab').forEach(tab => {
+  tab.addEventListener('click', ()=>{
+    const target = tab.getAttribute('data-tab');
+    document.querySelectorAll('.mgmt-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.mgmt-panel').forEach(p => p.classList.remove('active'));
+    tab.classList.add('active');
+    document.querySelector(`.mgmt-panel[data-panel="${target}"]`).classList.add('active');
+    
+    if(target === 'process') animateProcessStates();
+  });
+});
+
+// ============== FLOW END-TO-END INTERACTION ==============
+const flowDetails = {
+  '1': {
+    icon: 'fa-hand-pointer',
+    title: 'Tahap 1 — Input dari Brainware',
+    desc: 'Pengguna mengklik dua kali ikon file <code style="font-family:\'JetBrains Mono\',monospace;color:var(--teal-bright)">tugas.docx</code> pada GUI, atau mengetik perintah di terminal. Aksi fisik ini dikonversi menjadi sinyal listrik oleh mouse/keyboard.',
+    code: '// User action → electrical signal → USB/PS2 → IRQ'
+  },
+  '2': {
+    icon: 'fa-window-restore',
+    title: 'Tahap 2 — Antarmuka Menangkap Sinyal',
+    desc: 'Shell (GUI/CLI) menangkap event klik, menerjemahkannya menjadi <strong style="color:var(--cream)">System Call</strong> — permintaan terstruktur ke kernel OS, misalnya <code style="font-family:\'JetBrains Mono\',monospace;color:var(--teal-bright)">open("/path/file.docx", READ_ONLY)</code>.',
+    code: '// UI event → System Call: open(path, mode)'
+  },
+  '3': {
+    icon: 'fa-microchip',
+    title: 'Tahap 3 — Kernel Memproses',
+    desc: 'Kernel menerima System Call, memvalidasi perizinan pengguna, mengalokasikan CPU time, memeriksa ketersediaan RAM, lalu memanggil <strong style="color:var(--cream)">device driver</strong> yang sesuai (storage driver untuk membaca file).',
+    code: '// Kernel: validate → schedule → allocate RAM → call driver'
+  },
+  '4': {
+    icon: 'fa-server',
+    title: 'Tahap 4 — Hardware Eksekusi & Feedback',
+    desc: 'Driver mengirim perintah ke hardware (SSD membaca sektor disk). Data file dikembalikan ke buffer RAM, kemudian ke aplikasi. UI akhirnya menampilkan isi file. Untuk mencetak, siklus berulang dengan printer driver.',
+    code: '// HW execute → IRQ "done" → data to RAM → UI render'
+  }
+};
+
+document.querySelectorAll('.flow-step').forEach(step => {
+  step.addEventListener('click', ()=>{
+    const flowId = step.getAttribute('data-flow');
+    const info = flowDetails[flowId];
+    
+    document.querySelectorAll('.flow-step').forEach(s => s.classList.remove('active'));
+    step.classList.add('active');
+    
+    document.getElementById('flowDetail').innerHTML = 
+      `<div class="flow-detail-icon"><i class="fa-solid ${info.icon}"></i></div>
+       <div class="flow-detail-content">
+         <h4>${info.title}</h4>
+         <p>${info.desc}</p>
+         <div class="code">${info.code}</div>
+       </div>`;
+  });
+});
+
+// ============== INTERACTIVE QUIZ ==============
+const quizData = [
+  {
+    q: 'Manakah peran utama Kernel di dalam sistem operasi?',
+    options: [
+      'Menampilkan ikon dan jendela pada layar monitor',
+      'Mengalokasikan CPU, memori, dan menjalankan system call',
+      'Menyimpan file ke dalam hard disk',
+      'Menerjemahkan bahasa manusia menjadi suara'
+    ],
+    correct: 1,
+    explanation: 'Kernel adalah jantung OS yang menjalankan fungsi inti: penjadwalan CPU, manajemen memori, sistem berkas, dan driver. Shell-lah yang menampilkan UI, bukan kernel.'
+  },
+  {
+    q: 'Seorang admin ingin mengelola server cloud tanpa monitor. Antarmuka apa yang PALING tepat?',
+    options: [
+      'GUI dengan mouse dan ikon',
+      'NUI melalui voice assistant',
+      'CLI melalui koneksi SSH',
+      'Touchscreen dengan gesture'
+    ],
+    correct: 2,
+    explanation: 'Server cloud biasanya "headless" (tanpa monitor/lingkungan grafis). CLI via SSH adalah standar industri karena efisien, ringan, dan mendukung otomasi script.'
+  },
+  {
+    q: 'Saat USB baru dicolokkan muncul "Device Not Recognized". Apa akar masalahnya?',
+    options: [
+      'RAM terlalu penuh',
+      'Sistem operasi tidak memiliki driver yang cocok',
+      'CPU terlalu panas',
+      'Kabel USB terlalu pendek'
+    ],
+    correct: 1,
+    explanation: 'OS mengenali perangkat melalui driver. Jika tidak ada driver yang cocok di tabel driver, OS tidak tahu cara berkomunikasi dengan perangkat tersebut → muncul pesan error.'
+  },
+  {
+    q: 'Urutan manakah yang BENAR untuk alur end-to-end interaksi komputer?',
+    options: [
+      'Hardware → Kernel → Aplikasi → UI → User',
+      'User → UI → Aplikasi → Kernel (System Call) → Driver → Hardware',
+      'User → Hardware → Kernel → Aplikasi → UI',
+      'Aplikasi → User → UI → Kernel → Hardware'
+    ],
+    correct: 1,
+    explanation: 'Alur yang benar: User memberi input via UI, aplikasi menerima dan mengirim System Call ke Kernel, Kernel memanggil Driver, dan Driver menggerakkan Hardware. Lalu feedback balik ke User.'
+  }
+];
+
+let quizCurrent = 0;
+let quizScore = 0;
+let quizAnswered = [false, false, false, false];
+let quizUserAnswers = [null, null, null, null];
+
+// Create quiz dots
+const quizDotsContainer = document.getElementById('quizDots');
+quizData.forEach((_,i)=>{
+  const dot = document.createElement('div');
+  dot.className = 'quiz-dot' + (i===0?' active':'');
+  quizDotsContainer.appendChild(dot);
+});
+
+function renderQuiz(){
+  const q = quizData[quizCurrent];
+  document.getElementById('quizQ').innerHTML = `<span class="q-num">Q${quizCurrent+1}.</span>${q.q}`;
+  
+  const optsContainer = document.getElementById('quizOpts');
+  optsContainer.innerHTML = '';
+  const letters = ['A','B','C','D'];
+  
+  q.options.forEach((opt, i) => {
+    const optEl = document.createElement('div');
+    optEl.className = 'quiz-opt';
+    if(quizAnswered[quizCurrent]){
+      optEl.classList.add('disabled');
+      if(i === q.correct) optEl.classList.add('correct');
+      if(i === quizUserAnswers[quizCurrent] && i !== q.correct) optEl.classList.add('wrong');
+    }
+    optEl.innerHTML = `<div class="opt-letter">${letters[i]}</div><span>${opt}</span>`;
+    optEl.addEventListener('click', ()=> answerQuiz(i));
+    optsContainer.appendChild(optEl);
+  });
+  
+  // Update dots
+  document.querySelectorAll('.quiz-dot').forEach((d,i)=>{
+    d.classList.remove('active','correct','wrong');
+    if(i === quizCurrent) d.classList.add('active');
+    else if(quizAnswered[i]){
+      d.classList.add(quizUserAnswers[i] === quizData[i].correct ? 'correct' : 'wrong');
+    }
+  });
+  
+  // Update score
+  document.getElementById('quizScore').textContent = quizScore;
+  
+  // Feedback
+  const feedback = document.getElementById('quizFeedback');
+  if(quizAnswered[quizCurrent]){
+    const isCorrect = quizUserAnswers[quizCurrent] === q.correct;
+    feedback.classList.add('show');
+    feedback.innerHTML = `
+      <strong><i class="fa-solid ${isCorrect?'fa-circle-check correct-icon':'fa-circle-xmark wrong-icon'}"></i>${isCorrect?'Tepat!':'Belum tepat.'}</strong>
+      ${q.explanation}
+    `;
+    feedback.style.borderLeftColor = isCorrect ? 'var(--success)' : 'var(--danger)';
+  } else {
+    feedback.classList.remove('show');
+  }
+  
+  // Buttons
+  document.getElementById('quizPrev').disabled = quizCurrent === 0;
+  const nextBtn = document.getElementById('quizNext');
+  if(quizCurrent === quizData.length - 1){
+    nextBtn.innerHTML = 'Selesai <i class="fa-solid fa-flag-checkered"></i>';
+  } else {
+    nextBtn.innerHTML = 'Selanjutnya <i class="fa-solid fa-chevron-right"></i>';
+  }
+}
+
+function answerQuiz(idx){
+  if(quizAnswered[quizCurrent]) return;
+  quizAnswered[quizCurrent] = true;
+  quizUserAnswers[quizCurrent] = idx;
+  if(idx === quizData[quizCurrent].correct){
+    quizScore++;
+  }
+  renderQuiz();
+}
+
+document.getElementById('quizPrev').addEventListener('click', ()=>{
+  if(quizCurrent > 0){
+    quizCurrent--;
+    renderQuiz();
+  }
+});
+
+document.getElementById('quizNext').addEventListener('click', ()=>{
+  if(quizCurrent < quizData.length - 1){
+    quizCurrent++;
+    renderQuiz();
+  } else if(!quizAnswered[quizCurrent]){
+    // Bug fix: previously clicking "Selesai" on the last question before
+    // answering it would jump straight to the final score screen, letting
+    // students skip a question entirely. Now it's required first.
+    return;
+  } else {
+    // Show final score
+    const feedback = document.getElementById('quizFeedback');
+    feedback.classList.add('show');
+    feedback.style.borderLeftColor = 'var(--gold)';
+    const messages = [
+      { min:4, msg:'MasyaAllah, pemahaman sempurna! Kamu siap melangkah ke materi berikutnya.' },
+      { min:3, msg:'Tabarakallah, pemahamanmu sangat baik. Tinjau kembali materi yang belum tepat.' },
+      { min:2, msg:'Baik, sudah cukup. Yuk pelajari kembali slide sebelumnya untuk penguatan.' },
+      { min:0, msg:'Jangan menyerah! Buka kembali slide materi dan coba ulangi kuisnya.' }
+    ];
+    const msg = messages.find(m => quizScore >= m.min);
+    feedback.innerHTML = `
+      <strong><i class="fa-solid fa-trophy" style="color:var(--gold)"></i> Kuis Selesai!</strong>
+      Skor akhir: <strong style="color:var(--gold)">${quizScore}/${quizData.length}</strong><br>
+      ${msg.msg}
+    `;
+  }
+});
+
+// Initialize quiz
+renderQuiz();
+
+// ============== FULLSCREEN TOGGLE ==============
+const fsToggle = document.getElementById('fsToggle');
+const fsIcon = document.getElementById('fsIcon');
+
+function isFullscreen(){
+  return !!(document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement);
+}
+
+function enterFullscreen(){
+  const el = document.documentElement;
+  if(el.requestFullscreen) el.requestFullscreen();
+  else if(el.webkitRequestFullscreen) el.webkitRequestFullscreen(); // Safari
+  else if(el.msRequestFullscreen) el.msRequestFullscreen(); // old Edge/IE
+}
+
+function exitFullscreen(){
+  if(document.exitFullscreen) document.exitFullscreen();
+  else if(document.webkitExitFullscreen) document.webkitExitFullscreen();
+  else if(document.msExitFullscreen) document.msExitFullscreen();
+}
+
+function toggleFullscreen(){
+  if(isFullscreen()) exitFullscreen();
+  else enterFullscreen();
+}
+
+function updateFsIcon(){
+  if(isFullscreen()){
+    fsIcon.classList.remove('fa-expand');
+    fsIcon.classList.add('fa-compress');
+    fsToggle.title = 'Keluar Fullscreen (F / Esc)';
+  } else {
+    fsIcon.classList.remove('fa-compress');
+    fsIcon.classList.add('fa-expand');
+    fsToggle.title = 'Fullscreen (F)';
+  }
+}
+
+fsToggle.addEventListener('click', toggleFullscreen);
+
+// Keep icon in sync when user exits via Esc, browser UI, etc.
+['fullscreenchange','webkitfullscreenchange','msfullscreenchange'].forEach(evt=>{
+  document.addEventListener(evt, updateFsIcon);
+});
+
+// Keyboard shortcut: F toggles fullscreen (doesn't conflict with existing nav keys)
+document.addEventListener('keydown', (e)=>{
+  if(e.key === 'f' || e.key === 'F'){
+    e.preventDefault();
+    toggleFullscreen();
+  }
+});
+
+// ============== INITIALIZE ==============
+goToSlide(0);
+
+// Console message
+console.log('%c Jembatan Interaksi ','background:#0A1929;color:#C9A961;font-size:16px;padding:8px 16px;border-radius:4px');
+console.log('%c Sistem Komputer & IMK — Informatika X SMA Bumi Shalawat ','color:#14B8A6;font-size:12px');
+console.log('%c Navigation: ← → arrows | Space | Click dots ','color:#8FA5B8;font-size:11px');
+</script>
+</body>
+</html>
